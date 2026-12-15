@@ -48,26 +48,26 @@
 
 ## 使用
 
-点击托盘图标打开 NovaSwitch 面板。点击其他任意位置或按 `Esc` 关闭。界面文字为法语。
+点击托盘图标打开 NovaSwitch 面板。点击其他任意位置或按 `Esc` 关闭。面板跟随 Windows 显示语言：英语、法语、西班牙语、德语、葡萄牙语或中文，其他语言显示为英语。
 
-<p align="center"><img src="docs/assets/menu.png" alt="NovaSwitch 托盘面板" width="340"></p>
+<p align="center"><img src="docs/assets/menu.zh-CN.png" alt="NovaSwitch 托盘面板" width="340"></p>
 
 | 项目 | 含义 |
 | --- | --- |
-| Casque connecté | 耳机连接时使用的输出 |
-| Casque déconnecté | 耳机断开时使用的输出 |
-| Bascule automatique | 开启或关闭自动切换 |
-| Démarrer avec Windows | 登录时启动 NovaSwitch，默认开启 |
-| Statistiques d’utilisation | 发送基本使用统计 |
-| Mises à jour | 在 GitHub Releases 检查新版本 |
-| Actualiser | 重新连接 GG 并重新加载输出列表 |
-| Quitter | 退出，当前路由保持不变 |
+| 耳机已连接 | 耳机连接时使用的输出 |
+| 耳机已断开 | 耳机断开时使用的输出 |
+| 自动切换 | 开启或关闭自动切换 |
+| 随 Windows 启动 | 登录时启动 NovaSwitch，默认开启 |
+| 使用统计 | 发送基本使用统计 |
+| 检查更新 | 在 GitHub Releases 检查新版本 |
+| 刷新 | 重新连接 GG 并重新加载输出列表 |
+| 退出 | 退出，当前路由保持不变 |
 
-面板顶部显示当前状态，例如 `Connecté → Headset`。
+面板顶部显示当前状态，例如 `已连接 → Headset`。
 
 ## 工作原理
 
-![NovaSwitch 的五个步骤](docs/assets/how-it-works.zh-CN.svg)
+![NovaSwitch 工作原理，共四步](docs/assets/how-it-works.zh-CN.svg)
 
 1. **查找 GG。** NovaSwitch 读取 `%PROGRAMDATA%\SteelSeries\GG\coreProps.json`，获取 GG 引擎和 Sonar 的本地地址。它只接受 `127.0.0.1` 地址。
 2. **读取无线连接。** 每 500 ms 向 GG 引擎请求 `/v1/wirelessDeviceConnectionStatus`，并读取 Nova Pro 基站的 `isConnected`。这是耳机与基站之间的无线连接，而不是 USB 状态或 Windows 音频设备状态。
@@ -75,15 +75,15 @@
 4. **切换 Sonar 监听。** 读取 Sonar 中 `monitoring` 流当前的重定向，如有需要，向 `/streamRedirections/monitoring/deviceId/{id}` 发送 `PUT`，指定该状态对应的输出，然后回读确认切换成功。
 5. **保持同步。** 每 30 秒重新加载输出列表；如果输出被其他程序更改，则重新应用规则。如果 GG 或 Sonar 无法访问，每 6 秒重试一次。
 
-只有监听输出会改变，直播混音和 Sonar 的其他设置都保持不变。超出范围与关闭耳机效果相同，所以你走开时声音可能会切到扬声器。关闭 **Bascule automatique** 可保留手动选择。
+只有监听输出会改变，直播混音和 Sonar 的其他设置都保持不变。超出范围与关闭耳机效果相同，所以你走开时声音可能会切到扬声器。关闭 **自动切换** 可保留手动选择。
 
 ## 更新
 
-仓库公开后，NovaSwitch 会检查 GitHub Releases，并在有新版本时提醒你。点击面板底部的 **Installer** 即可下载安装程序、校验其 SHA-256 并打开。
+仓库公开后，NovaSwitch 会检查 GitHub Releases，并在有新版本时提醒你。点击面板底部的 **安装** 即可下载安装程序、校验其 SHA-256 并打开。
 
 ## 使用统计
 
-可选的使用统计会向 Apps Stats 服务发送应用名称、一个持久的随机安装 ID、应用版本和界面语言。它在启动后不久发送一次，之后每 12 小时发送一次。使用统计默认开启。在面板中关闭 **Statistiques d’utilisation** 即可停止发送。
+可选的使用统计会向 Apps Stats 服务发送应用名称、一个持久的随机安装 ID、应用版本和界面语言。它在启动后不久发送一次，之后每 12 小时发送一次。使用统计默认开启。在面板中关闭 **使用统计** 即可停止发送。
 
 ## 设置与卸载
 
@@ -109,6 +109,7 @@
 | `Flyout.cs` | 托盘面板 |
 | `Sonar.cs` | 调用 GG 和 Sonar 的本地 API |
 | `Config.cs` | 设置模型与存储 |
+| `L10n.cs` | 六种 README 语言的界面文字 |
 
 ### 诊断
 
@@ -132,7 +133,7 @@ python docs/assets/build-logo.py
 python docs/assets/build-headers.py
 ```
 
-`docs/assets/menu.png` 由应用本身用示例内容渲染：`NovaSwitch.exe --preview docs\assets\menu.png`。
+`docs/assets/menu.png` 由应用本身用示例内容渲染：`NovaSwitch.exe --preview docs\assets\menu.png en`；每种语言对应 `menu.<语言>.png`，例如 `NovaSwitch.exe --preview docs\assets\menu.zh-CN.png zh-CN`。
 
 ## 声明
 

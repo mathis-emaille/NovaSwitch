@@ -49,26 +49,26 @@ Download `NovaSwitch-Setup.exe` from the [latest release](https://github.com/mat
 
 ## Use
 
-Click the tray icon to open the NovaSwitch panel. Click anywhere else or press `Esc` to close it. The labels are in French.
+Click the tray icon to open the NovaSwitch panel. Click anywhere else or press `Esc` to close it. The panel follows the Windows display language: English, French, Spanish, German, Portuguese or Chinese, and English otherwise.
 
 <p align="center"><img src="docs/assets/menu.png" alt="The NovaSwitch tray panel" width="340"></p>
 
 | Item | Meaning |
 | --- | --- |
-| Casque connecté | Output to use while the headset is connected |
-| Casque déconnecté | Output to use while the headset is disconnected |
-| Bascule automatique | Turn automatic switching on or off |
-| Démarrer avec Windows | Start NovaSwitch when you sign in. On by default |
-| Statistiques d’utilisation | Send basic usage statistics |
-| Mises à jour | Check GitHub Releases |
-| Actualiser | Reconnect to GG and reload the output list |
-| Quitter | Exit. The current routing stays as it is |
+| Headset connected | Output to use while the headset is connected |
+| Headset disconnected | Output to use while the headset is disconnected |
+| Automatic switching | Turn automatic switching on or off |
+| Start with Windows | Start NovaSwitch when you sign in. On by default |
+| Usage statistics | Send basic usage statistics |
+| Updates | Check GitHub Releases |
+| Refresh | Reconnect to GG and reload the output list |
+| Quit | Exit. The current routing stays as it is |
 
-The top of the panel shows the current state, for example `Connecté → Headset`.
+The top of the panel shows the current state, for example `Connected → Headset`.
 
 ## How it works
 
-![The five steps NovaSwitch runs](docs/assets/how-it-works.svg)
+![How NovaSwitch works, in four steps](docs/assets/how-it-works.svg)
 
 1. **Find GG.** NovaSwitch reads `%PROGRAMDATA%\SteelSeries\GG\coreProps.json` to get the local addresses of the GG engine and of Sonar. It only accepts `127.0.0.1` endpoints.
 2. **Read the radio link.** Every 500 ms it asks the GG engine for `/v1/wirelessDeviceConnectionStatus` and reads `isConnected` for the Nova Pro base station. This is the radio link between the headset and its base, not a USB or Windows audio device state.
@@ -76,15 +76,15 @@ The top of the panel shows the current state, for example `Connecté → Headset
 4. **Switch Sonar monitoring.** It reads the current `monitoring` stream redirection from Sonar and, if needed, sends a `PUT` to `/streamRedirections/monitoring/deviceId/{id}` with the output chosen for that state. It then reads the value back to confirm the switch.
 5. **Keep it in sync.** Every 30 seconds it reloads the output list and reapplies the rule if something else changed the output. If GG or Sonar is not reachable, it retries every 6 seconds.
 
-Only the monitoring output changes. The streaming mix and every other Sonar setting stay untouched. Losing range has the same effect as turning the headset off, so sound can play on the speakers when you walk away. Turn off **Bascule automatique** to keep a manual choice.
+Only the monitoring output changes. The streaming mix and every other Sonar setting stay untouched. Losing range has the same effect as turning the headset off, so sound can play on the speakers when you walk away. Turn off **Automatic switching** to keep a manual choice.
 
 ## Updates
 
-Once the repository is public, NovaSwitch checks GitHub Releases for a newer version and tells you when one is available. Select **Installer** at the bottom of the panel to download the installer, verify its SHA-256 digest and open it.
+Once the repository is public, NovaSwitch checks GitHub Releases for a newer version and tells you when one is available. Select **Install** at the bottom of the panel to download the installer, verify its SHA-256 digest and open it.
 
 ## Usage statistics
 
-The optional usage ping sends the app name, a persistent random installation ID, the app version and the UI language to the Apps Stats service. It runs shortly after launch and every 12 hours. Usage statistics are enabled by default. Turn off **Statistiques d’utilisation** in the panel to opt out.
+The optional usage ping sends the app name, a persistent random installation ID, the app version and the UI language to the Apps Stats service. It runs shortly after launch and every 12 hours. Usage statistics are enabled by default. Turn off **Usage statistics** in the panel to opt out.
 
 ## Settings and uninstall
 
@@ -110,6 +110,7 @@ With NSIS installed, run `.\installer\build.ps1` for the self-contained x64 inst
 | `Flyout.cs` | Tray panel |
 | `Sonar.cs` | Calls to the local GG and Sonar APIs |
 | `Config.cs` | Settings model and storage |
+| `L10n.cs` | Interface strings in the six README languages |
 
 ### Diagnostics
 
@@ -133,7 +134,7 @@ python docs/assets/build-logo.py
 python docs/assets/build-headers.py
 ```
 
-`docs/assets/menu.png` is rendered by the app itself, with sample content: `NovaSwitch.exe --preview docs\assets\menu.png`.
+`docs/assets/menu.png` is rendered by the app itself, with sample content: `NovaSwitch.exe --preview docs\assets\menu.png en`, and `menu.<lang>.png` for each language, for example `NovaSwitch.exe --preview docs\assets\menu.fr.png fr`.
 
 ## Disclaimer
 

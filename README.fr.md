@@ -49,9 +49,9 @@ Télécharge `NovaSwitch-Setup.exe` depuis la [dernière version](https://github
 
 ## Utilisation
 
-Clique sur l'icône pour ouvrir le panneau NovaSwitch. Clique ailleurs ou appuie sur `Échap` pour le fermer.
+Clique sur l'icône pour ouvrir le panneau NovaSwitch. Clique ailleurs ou appuie sur `Échap` pour le fermer. Le panneau suit la langue d'affichage de Windows : anglais, français, espagnol, allemand, portugais ou chinois, et anglais sinon.
 
-<p align="center"><img src="docs/assets/menu.png" alt="Le panneau NovaSwitch" width="340"></p>
+<p align="center"><img src="docs/assets/menu.fr.png" alt="Le panneau NovaSwitch" width="340"></p>
 
 | Élément | Rôle |
 | --- | --- |
@@ -68,7 +68,7 @@ Le haut du panneau affiche l'état actuel, par exemple `Connecté → Headset`.
 
 ## Fonctionnement
 
-![Les cinq étapes de NovaSwitch](docs/assets/how-it-works.fr.svg)
+![Fonctionnement de NovaSwitch, en quatre étapes](docs/assets/how-it-works.fr.svg)
 
 1. **Trouver GG.** NovaSwitch lit `%PROGRAMDATA%\SteelSeries\GG\coreProps.json` pour obtenir les adresses locales du moteur GG et de Sonar. Il n'accepte que des adresses `127.0.0.1`.
 2. **Lire la liaison radio.** Toutes les 500 ms, il demande `/v1/wirelessDeviceConnectionStatus` au moteur GG et lit `isConnected` pour la station de base Nova Pro. C'est la liaison radio entre le casque et sa base, pas l'état USB ou d'un périphérique audio Windows.
@@ -110,6 +110,7 @@ Avec NSIS installé, lance `.\installer\build.ps1` pour obtenir l'installeur x64
 | `Flyout.cs` | Panneau de la zone de notification |
 | `Sonar.cs` | Appels aux API locales de GG et Sonar |
 | `Config.cs` | Modèle et stockage des réglages |
+| `L10n.cs` | Textes de l'interface dans les six langues du README |
 
 ### Diagnostic
 
@@ -133,7 +134,7 @@ python docs/assets/build-logo.py
 python docs/assets/build-headers.py
 ```
 
-`docs/assets/menu.png` est rendu par l'application elle-même, avec du contenu d'exemple : `NovaSwitch.exe --preview docs\assets\menu.png`.
+`docs/assets/menu.png` est rendu par l'application elle-même, avec du contenu d'exemple : `NovaSwitch.exe --preview docs\assets\menu.png en`, et `menu.<langue>.png` pour chaque langue, par exemple `NovaSwitch.exe --preview docs\assets\menu.fr.png fr`.
 
 ## Avertissement
 

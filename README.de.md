@@ -49,26 +49,26 @@ Lade `NovaSwitch-Setup.exe` aus der [neuesten Version](https://github.com/mathis
 
 ## Verwendung
 
-Klicke auf das Symbol, um das NovaSwitch-Panel zu öffnen. Klicke woanders hin oder drücke `Esc`, um es zu schließen. Die Beschriftungen sind auf Französisch.
+Klicke auf das Symbol, um das NovaSwitch-Panel zu öffnen. Klicke woanders hin oder drücke `Esc`, um es zu schließen. Das Panel folgt der Anzeigesprache von Windows: Englisch, Französisch, Spanisch, Deutsch, Portugiesisch oder Chinesisch, sonst Englisch.
 
-<p align="center"><img src="docs/assets/menu.png" alt="Das NovaSwitch-Panel" width="340"></p>
+<p align="center"><img src="docs/assets/menu.de.png" alt="Das NovaSwitch-Panel" width="340"></p>
 
 | Eintrag | Bedeutung |
 | --- | --- |
-| Casque connecté | Ausgabe, solange das Headset verbunden ist |
-| Casque déconnecté | Ausgabe, solange das Headset getrennt ist |
-| Bascule automatique | Automatisches Umschalten ein- oder ausschalten |
-| Démarrer avec Windows | NovaSwitch bei der Anmeldung starten. Standardmäßig an |
-| Statistiques d’utilisation | Einfache Nutzungsstatistiken senden |
-| Mises à jour | Nach Versionen auf GitHub Releases suchen |
-| Actualiser | Neu mit GG verbinden und die Ausgabeliste neu laden |
-| Quitter | Beenden. Das aktuelle Routing bleibt, wie es ist |
+| Headset verbunden | Ausgabe, solange das Headset verbunden ist |
+| Headset getrennt | Ausgabe, solange das Headset getrennt ist |
+| Automatisch umschalten | Automatisches Umschalten ein- oder ausschalten |
+| Mit Windows starten | NovaSwitch bei der Anmeldung starten. Standardmäßig an |
+| Nutzungsstatistiken | Einfache Nutzungsstatistiken senden |
+| Updates | Nach Versionen auf GitHub Releases suchen |
+| Aktualisieren | Neu mit GG verbinden und die Ausgabeliste neu laden |
+| Beenden | Beenden. Das aktuelle Routing bleibt, wie es ist |
 
-Oben im Panel steht der aktuelle Zustand, zum Beispiel `Connecté → Headset`.
+Oben im Panel steht der aktuelle Zustand, zum Beispiel `Verbunden → Headset`.
 
 ## So funktioniert es
 
-![Die fünf Schritte von NovaSwitch](docs/assets/how-it-works.de.svg)
+![So funktioniert NovaSwitch, in vier Schritten](docs/assets/how-it-works.de.svg)
 
 1. **GG finden.** NovaSwitch liest `%PROGRAMDATA%\SteelSeries\GG\coreProps.json`, um die lokalen Adressen der GG-Engine und von Sonar zu erhalten. Es akzeptiert nur `127.0.0.1`-Adressen.
 2. **Funkverbindung lesen.** Alle 500 ms fragt es die GG-Engine nach `/v1/wirelessDeviceConnectionStatus` und liest `isConnected` für die Nova-Pro-Basisstation. Das ist die Funkverbindung zwischen Headset und Basis, nicht ein USB-Zustand oder ein Windows-Audiogerät.
@@ -76,15 +76,15 @@ Oben im Panel steht der aktuelle Zustand, zum Beispiel `Connecté → Headset`.
 4. **Sonar-Monitoring umschalten.** Es liest die aktuelle Umleitung des `monitoring`-Streams in Sonar und sendet bei Bedarf ein `PUT` an `/streamRedirections/monitoring/deviceId/{id}` mit der Ausgabe für diesen Zustand. Danach liest es den Wert zur Bestätigung zurück.
 5. **Synchron bleiben.** Alle 30 Sekunden lädt es die Ausgabeliste neu und wendet die Regel erneut an, falls etwas anderes die Ausgabe geändert hat. Sind GG oder Sonar nicht erreichbar, versucht es es alle 6 Sekunden erneut.
 
-Nur die Monitoring-Ausgabe ändert sich. Der Streaming-Mix und alle anderen Sonar-Einstellungen bleiben unberührt. Außer Reichweite zu gehen wirkt wie das Ausschalten des Headsets, der Sound kann also auf den Lautsprechern laufen, wenn du weggehst. Schalte **Bascule automatique** aus, um eine manuelle Wahl zu behalten.
+Nur die Monitoring-Ausgabe ändert sich. Der Streaming-Mix und alle anderen Sonar-Einstellungen bleiben unberührt. Außer Reichweite zu gehen wirkt wie das Ausschalten des Headsets, der Sound kann also auf den Lautsprechern laufen, wenn du weggehst. Schalte **Automatisch umschalten** aus, um eine manuelle Wahl zu behalten.
 
 ## Updates
 
-Sobald das Repository öffentlich ist, prüft NovaSwitch GitHub Releases und meldet, wenn eine neue Version verfügbar ist. Wähle **Installer** unten im Panel, um den Installer herunterzuladen, seinen SHA-256-Hash zu prüfen und ihn zu öffnen.
+Sobald das Repository öffentlich ist, prüft NovaSwitch GitHub Releases und meldet, wenn eine neue Version verfügbar ist. Wähle **<Version> installieren** unten im Panel, um den Installer herunterzuladen, seinen SHA-256-Hash zu prüfen und ihn zu öffnen.
 
 ## Nutzungsstatistiken
 
-Der optionale Nutzungs-Ping sendet den App-Namen, eine dauerhafte zufällige Installations-ID, die App-Version und die Sprache der Oberfläche an den Dienst Apps Stats. Er läuft kurz nach dem Start und danach alle 12 Stunden. Nutzungsstatistiken sind standardmäßig aktiviert. Schalte **Statistiques d’utilisation** im Panel aus, um sie abzuschalten.
+Der optionale Nutzungs-Ping sendet den App-Namen, eine dauerhafte zufällige Installations-ID, die App-Version und die Sprache der Oberfläche an den Dienst Apps Stats. Er läuft kurz nach dem Start und danach alle 12 Stunden. Nutzungsstatistiken sind standardmäßig aktiviert. Schalte **Nutzungsstatistiken** im Panel aus, um sie abzuschalten.
 
 ## Einstellungen und Deinstallation
 
@@ -110,6 +110,7 @@ Mit installiertem NSIS erzeugt `.\installer\build.ps1` den eigenständigen x64-I
 | `Flyout.cs` | Panel im Infobereich |
 | `Sonar.cs` | Aufrufe der lokalen GG- und Sonar-APIs |
 | `Config.cs` | Einstellungsmodell und Speicherung |
+| `L10n.cs` | Oberflächentexte in den sechs README-Sprachen |
 
 ### Diagnose
 
@@ -133,7 +134,7 @@ python docs/assets/build-logo.py
 python docs/assets/build-headers.py
 ```
 
-`docs/assets/menu.png` rendert die App selbst mit Beispielinhalt: `NovaSwitch.exe --preview docs\assets\menu.png`.
+`docs/assets/menu.png` rendert die App selbst mit Beispielinhalt: `NovaSwitch.exe --preview docs\assets\menu.png en`, und `menu.<sprache>.png` für jede Sprache, zum Beispiel `NovaSwitch.exe --preview docs\assets\menu.de.png de`.
 
 ## Hinweis
 
