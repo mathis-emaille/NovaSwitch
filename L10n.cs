@@ -13,9 +13,11 @@ sealed record L10n(
     string UpdateMissing, string UpdateDigestWrong, string UnexpectedGGAddress, string StreamerRequired,
     string SwitchNotConfirmed)
 {
-    public static L10n Current { get; private set; } = Pick(CultureInfo.CurrentUICulture);
+    // Lazy: a static initializer here would run before the language tables below exist.
+    static L10n? current;
+    public static L10n Current => current ??= Pick(CultureInfo.CurrentUICulture);
 
-    public static void Use(CultureInfo culture) => Current = Pick(culture);
+    public static void Use(CultureInfo culture) => current = Pick(culture);
 
     static L10n Pick(CultureInfo culture) => culture.TwoLetterISOLanguageName switch {
         "fr" => Fr, "es" => Es, "de" => De, "pt" => PtBr, "zh" => ZhCn, _ => En
