@@ -9,4 +9,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Nova.ico" LogicalName="Nova.ico" />
+  </ItemGroup>
 </Project>

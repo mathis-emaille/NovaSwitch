@@ -2,7 +2,8 @@ using System.Text.Json;
 
 record Config(string On = "",
               string Off = "",
-              bool Enabled = true, bool Telemetry = true, Guid InstallId = default)
+              bool Enabled = true, bool Telemetry = true, Guid InstallId = default,
+              bool StartupDefaulted = false)
 {
     static readonly string Folder = Path.Combine(Environment.GetFolderPath(
         Environment.SpecialFolder.LocalApplicationData), "NovaSwitch");
