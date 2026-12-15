@@ -35,11 +35,50 @@ sealed class Sonar
             .GetProperty("webServerAddress").GetString()!, "http");
     }
 
+    /// <summary>Raw wireless device list from GG, for --check on headsets NovaSwitch does not know yet.</summary>
+    public async Task<string> WirelessDevices() =>
+        (await Get(engine + "/v1/wirelessDeviceConnectionStatus")).ToString();
+
+    /// <summary>Headset to follow, as a GG device name. Empty: pick one automatically.</summary>
+    public string Device { get; set; } = "";
+    /// <summary>Headset followed at the last read.</summary>
+    public string Active { get; private set; } = "";
+    /// <summary>Every wireless headset GG reported at the last read.</summary>
+    public IReadOnlyList<string> Found { get; private set; } = Array.Empty<string>();
+
+    static string NameOf(JsonElement d) => d.GetProperty("deviceName").GetString() ?? "";
+
+    /// <summary>
+    /// Auto-detection. GG lists every wireless transmitter it manages, base station or USB dongle,
+    /// with the link state to its headset. Keep the chosen one; otherwise prefer the Nova Pro base
+    /// station (tested), then a connected headset, then the first one.
+    /// </summary>
     async Task<JsonElement> Wireless()
     {
-        var devices = await Get(engine + "/v1/wirelessDeviceConnectionStatus");
-        return devices.GetProperty("devices").EnumerateArray().Single(d =>
-            d.GetProperty("deviceName").GetString() == "arctis_nova_pro_wireless_tx");
+        var devices = (await Get(engine + "/v1/wirelessDeviceConnectionStatus")).GetProperty("devices")
+            .EnumerateArray()
+            .Where(d => d.TryGetProperty("deviceName", out _) &&
+                d.TryGetProperty("isConnected", out var c) && c.ValueKind is JsonValueKind.True or JsonValueKind.False)
+            .ToList();
+        Found = devices.Select(NameOf).ToList();
+        if (devices.Count == 0) throw new InvalidDataException(L10n.Current.NoHeadset);
+        var pick = devices.FirstOrDefault(d => NameOf(d) == Device);
+        if (pick.ValueKind == JsonValueKind.Undefined)
+            pick = devices.FirstOrDefault(d => NameOf(d).StartsWith("arctis_nova_pro", StringComparison.Ordinal));
+        if (pick.ValueKind == JsonValueKind.Undefined)
+            pick = devices.FirstOrDefault(d => d.GetProperty("isConnected").GetBoolean());
+        if (pick.ValueKind == JsonValueKind.Undefined) pick = devices[0];
+        Active = NameOf(pick);
+        return pick;
+    }
+
+    /// <summary>"arctis_nova_pro_wireless_xbox_tx" becomes "Arctis Nova Pro Wireless Xbox".</summary>
+    public static string Pretty(string device)
+    {
+        var words = device.Split('_', StringSplitOptions.RemoveEmptyEntries).ToList();
+        if (words.Count > 1 && words[^1] is "tx" or "dongle") words.RemoveAt(words.Count - 1);
+        return string.Join(' ', words.Select(w => w.Length <= 2 && w.Any(char.IsDigit) ? w.ToUpperInvariant()
+            : char.ToUpperInvariant(w[0]) + w[1..]));
     }
 
     public async Task<bool> Connected() => (await Wireless()).GetProperty("isConnected").GetBoolean();

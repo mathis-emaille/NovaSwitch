@@ -8,7 +8,7 @@ static class Program
         if (args.Length == 2 && args[0] == "--check")
         {
             try { Check(args[1]).GetAwaiter().GetResult(); }
-            catch (Exception e) { File.WriteAllText(args[1], e.ToString()); }
+            catch (Exception e) { File.AppendAllText(args[1], e.ToString()); }
             return;
         }
         if (args.Length is 2 or 3 && args[0] == "--preview")
@@ -30,10 +30,12 @@ static class Program
     {
         var api = new Sonar();
         await api.Discover();
+        // Written first, so the file is useful even when the headset is not supported.
+        File.WriteAllText(path, "Wireless devices: " + await api.WirelessDevices() + "\n");
         var outputs = await api.Outputs();
         var current = await api.Monitor();
         var connected = await api.Connected();
-        File.WriteAllText(path, $"Connected={connected}, monitor={current}\n" +
+        File.AppendAllText(path, $"Detected={api.Active} ({Sonar.Pretty(api.Active)}), connected={connected}, monitor={current}\n" +
             string.Join("\n", outputs.Select(d => $"{d.Name}: {d.Id}")));
     }
 }
@@ -62,6 +64,7 @@ sealed class Tray : ApplicationContext
 
     public Tray()
     {
+        L10n.Use(config.Language);
         if (config.InstallId == Guid.Empty) config = config with { InstallId = Guid.NewGuid() };
         if (!config.StartupDefaulted) {
             SetStartup(true);
@@ -114,6 +117,19 @@ sealed class Tray : ApplicationContext
     {
         var l = L10n.Current;
         var list = new List<FlyItem> { new(FlyKind.Section, l.AudioOutput) };
+        if (api.Found.Count > 1) {
+            list.Add(new(FlyKind.Choice, l.Headset, Sonar.Pretty(api.Active), expanded == "device", () => {
+                expanded = expanded == "device" ? null : "device";
+                Refresh();
+            }));
+            if (expanded == "device")
+                foreach (var device in api.Found)
+                    list.Add(new(FlyKind.Option, Sonar.Pretty(device), On: device == api.Active, Click: () => {
+                        expanded = null;
+                        // A new headset brings its own output: let it be detected again.
+                        Save(config with { Device = device, On = device == config.Device ? config.On : "" });
+                    }));
+        }
         foreach (var (key, label, selected) in new[] { ("on", l.WhenConnected, headsetId), ("off", l.WhenDisconnected, speakerId) })
         {
             list.Add(new(FlyKind.Choice, label, Name(selected), expanded == key, () => {
@@ -128,6 +144,19 @@ sealed class Tray : ApplicationContext
                 }));
         }
         list.Add(new(FlyKind.Section, l.Options));
+        string languageName = L10n.Choices.FirstOrDefault(c => c.Code == config.Language).Name ?? l.Automatic;
+        list.Add(new(FlyKind.Choice, l.Language, languageName, expanded == "lang", () => {
+            expanded = expanded == "lang" ? null : "lang";
+            Refresh();
+        }));
+        if (expanded == "lang")
+            foreach (var (code, name) in L10n.Choices.Prepend(("", l.Automatic)))
+                list.Add(new(FlyKind.Option, name, On: code == config.Language, Click: () => {
+                    expanded = null;
+                    L10n.Use(code);
+                    shown = "";
+                    Save(config with { Language = code });
+                }));
         list.Add(new(FlyKind.Toggle, l.AutoSwitch, On: config.Enabled,
             Click: () => Save(config with { Enabled = !config.Enabled })));
         list.Add(new(FlyKind.Toggle, l.StartWithWindows, On: StartupOn(),
@@ -175,8 +204,15 @@ sealed class Tray : ApplicationContext
                 ready = true;
                 nextRefresh = 0;
             }
+            api.Device = config.Device;
             var snapshot = config;
             bool connected = await api.Connected();
+            // Remember the detected headset, so the choice stays stable; follow a new one if it is gone.
+            if (api.Active != config.Device && !api.Found.Contains(config.Device)) {
+                config = config with { Device = api.Active };
+                config.Save();
+                snapshot = config;
+            }
             if (snapshot != config) return;
             if (Environment.TickCount64 < nextRefresh && (applied == connected || !config.Enabled)) return;
             // Only debounce transitions. Recheck the radio just before routing.
