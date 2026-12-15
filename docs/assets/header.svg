@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-label="NovaSwitch: Sonar audio follows your Arctis Nova Pro headset">
 <style>
-  text { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+  text { font-family: "Segoe UI", system-ui, -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif; }
   .h1 { font-size: 54px; font-weight: 700; fill: #f4f4f6; letter-spacing: -1px; }
   .tag { font-size: 22px; fill: #e8e8f0; font-weight: 600; }
   .sub { font-size: 16px; fill: #8b8b9e; }
@@ -101,7 +101,7 @@
   <g transform="translate(24 318)"><g class="toast">
     <rect width="320" height="50" rx="10" fill="#202028" stroke="#ffffff" stroke-opacity=".1"/>
     <svg x="12" y="13" width="24" height="24" viewBox="0 0 24 24" stroke="#f5a623" ><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="3"/><circle cx="12" cy="14" r="4"/><circle cx="12" cy="6.5" r="1"/></g></svg>
-    <text x="46" y="22" class="t" style="font-size:13px">Casque déconnecté → Speakers</text>
+    <text x="46" y="22" class="t" style="font-size:13px">Headset disconnected → Speakers</text>
     <text x="46" y="39" class="m" style="font-size:11px">PUT /streamRedirections/monitoring</text>
   </g></g>
 </g>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 190" width="1200" height="190" role="img" aria-label="So funktioniert NovaSwitch, in fünf Schritten">
+<style>
+  text { font-family: "Segoe UI", system-ui, -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif; }
+  .h1 { font-size: 54px; font-weight: 700; fill: #f4f4f6; letter-spacing: -1px; }
+  .tag { font-size: 22px; fill: #e8e8f0; font-weight: 600; }
+  .sub { font-size: 16px; fill: #8b8b9e; }
+  .t { font-size: 14px; fill: #ececef; font-weight: 600; }
+  .m { font-size: 12px; fill: #8b8b9e; font-family: Consolas, ui-monospace, monospace; }
+  .s { font-size: 12px; fill: #8b8b9e; }
+  .on { animation: on 10s cubic-bezier(.22,1,.36,1) infinite; }
+  @keyframes on { 0%, 40% { opacity: 1; } 45%, 88% { opacity: 0; } 93%, 100% { opacity: 1; } }
+  .off { opacity: 0; animation: off 10s cubic-bezier(.22,1,.36,1) infinite; }
+  @keyframes off { 0%, 40% { opacity: 0; } 45%, 88% { opacity: 1; } 93%, 100% { opacity: 0; } }
+  .flow { stroke-dasharray: 6 8; animation: flow .8s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -14; } }
+  .wave { transform-box: fill-box; transform-origin: left center; animation: wave 1.6s ease-out infinite; }
+  @keyframes wave { 0% { opacity: 0; transform: scale(.6); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.25); } }
+  .poll { animation: poll .5s ease-in-out infinite alternate; }
+  @keyframes poll { from { opacity: .35; } to { opacity: 1; } }
+  .confirm { opacity: 0; animation: confirm 10s ease-out infinite; }
+  @keyframes confirm { 0%, 40% { opacity: 0; } 41%, 44% { opacity: 1; } 46%, 88% { opacity: 0; } 89%, 92% { opacity: 1; } 94%, 100% { opacity: 0; } }
+  .toast { opacity: 0; animation: toast 10s cubic-bezier(.22,1,.36,1) infinite; }
+  @keyframes toast { 0%, 45% { opacity: 0; transform: translateY(14px); } 50%, 80% { opacity: 1; transform: none; } 86%, 100% { opacity: 0; transform: translateY(14px); } }
+  .breathe { transform-box: fill-box; transform-origin: center; animation: breathe 2.2s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform: scale(1.35); } }
+  @media (prefers-reduced-motion: reduce) {
+    .flow, .wave, .poll, .breathe, .confirm, .toast, .off { animation: none; }
+    .on { animation: none; opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { .s0 .s1 .s2 .s3 .s4 { animation: none; } }
+</style>
+<rect width="1200" height="190" rx="20" fill="#0b0b10"/>
+  <style>@keyframes s0 { 0%, 0.0% { opacity: .3; } 2.0%, 18.0% { opacity: 1; } 24.0%, 100% { opacity: .3; } }
+  .s0 { animation: s0 8.0s ease-in-out infinite; }</style>
+  <g transform="translate(24 40)"><g class="s0">
+    <rect width="210" height="110" rx="14" fill="#1a1a24" stroke="#818cf8" stroke-opacity=".45"/>
+    <circle cx="30" cy="32" r="14" fill="#818cf8" fill-opacity=".15"/>
+    <text x="30" y="37" class="t" text-anchor="middle" style="fill:#818cf8">1</text>
+    <text x="18" y="74" class="t">GG finden</text>
+    <text x="18" y="94" class="m" style="font-size:11px">coreProps.json · nur 127.0.0.1</text>
+  </g></g><path d="M236 95 H252" stroke="#818cf8" stroke-width="2" class="flow"/>
+  <style>@keyframes s1 { 0%, 19.9% { opacity: .3; } 22.0%, 38.0% { opacity: 1; } 44.0%, 100% { opacity: .3; } }
+  .s1 { animation: s1 8.0s ease-in-out infinite; }</style>
+  <g transform="translate(254 40)"><g class="s1">
+    <rect width="210" height="110" rx="14" fill="#1a1a24" stroke="#818cf8" stroke-opacity=".45"/>
+    <circle cx="30" cy="32" r="14" fill="#818cf8" fill-opacity=".15"/>
+    <text x="30" y="37" class="t" text-anchor="middle" style="fill:#818cf8">2</text>
+    <text x="18" y="74" class="t">Funkverbindung lesen</text>
+    <text x="18" y="94" class="m" style="font-size:11px">isConnected alle 500 ms</text>
+  </g></g><path d="M466 95 H482" stroke="#818cf8" stroke-width="2" class="flow"/>
+  <style>@keyframes s2 { 0%, 39.9% { opacity: .3; } 42.0%, 58.0% { opacity: 1; } 64.0%, 100% { opacity: .3; } }
+  .s2 { animation: s2 8.0s ease-in-out infinite; }</style>
+  <g transform="translate(484 40)"><g class="s2">
+    <rect width="210" height="110" rx="14" fill="#1a1a24" stroke="#818cf8" stroke-opacity=".45"/>
+    <circle cx="30" cy="32" r="14" fill="#818cf8" fill-opacity=".15"/>
+    <text x="30" y="37" class="t" text-anchor="middle" style="fill:#818cf8">3</text>
+    <text x="18" y="74" class="t">Wechsel bestätigen</text>
+    <text x="18" y="94" class="m" style="font-size:11px">nach 150 ms erneut lesen</text>
+  </g></g><path d="M696 95 H712" stroke="#818cf8" stroke-width="2" class="flow"/>
+  <style>@keyframes s3 { 0%, 59.9% { opacity: .3; } 62.0%, 78.0% { opacity: 1; } 84.0%, 100% { opacity: .3; } }
+  .s3 { animation: s3 8.0s ease-in-out infinite; }</style>
+  <g transform="translate(714 40)"><g class="s3">
+    <rect width="210" height="110" rx="14" fill="#1a1a24" stroke="#818cf8" stroke-opacity=".45"/>
+    <circle cx="30" cy="32" r="14" fill="#818cf8" fill-opacity=".15"/>
+    <text x="30" y="37" class="t" text-anchor="middle" style="fill:#818cf8">4</text>
+    <text x="18" y="74" class="t">Monitoring umschalten</text>
+    <text x="18" y="94" class="m" style="font-size:11px">PUT, dann prüfen</text>
+  </g></g><path d="M926 95 H942" stroke="#818cf8" stroke-width="2" class="flow"/>
+  <style>@keyframes s4 { 0%, 79.9% { opacity: .3; } 82.0%, 98.0% { opacity: 1; } 104.0%, 100% { opacity: .3; } }
+  .s4 { animation: s4 8.0s ease-in-out infinite; }</style>
+  <g transform="translate(944 40)"><g class="s4">
+    <rect width="210" height="110" rx="14" fill="#1a1a24" stroke="#818cf8" stroke-opacity=".45"/>
+    <circle cx="30" cy="32" r="14" fill="#818cf8" fill-opacity=".15"/>
+    <text x="30" y="37" class="t" text-anchor="middle" style="fill:#818cf8">5</text>
+    <text x="18" y="74" class="t">Synchron bleiben</text>
+    <text x="18" y="94" class="m" style="font-size:11px">Abgleich 30 s · Retry 6 s</text>
+  </g></g>
+</svg>
