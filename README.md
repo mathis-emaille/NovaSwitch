@@ -1,8 +1,32 @@
-# NovaSwitch
+<p align="center">
+  <img src="docs/assets/header.svg" alt="NovaSwitch: Sonar audio follows your Arctis Nova Pro headset, and moves to your speakers when it turns off" width="100%">
+</p>
 
-NovaSwitch is a small Windows tray app for the SteelSeries Arctis Nova Pro Wireless. When the headset turns off or leaves radio range, it moves the Sonar monitoring output to your speakers. When the headset comes back, it moves the sound back to the headset.
+<h1 align="center">NovaSwitch</h1>
 
-![How NovaSwitch works](docs/how-it-works.gif)
+<p align="center">
+  <b>Your sound follows your headset.</b><br>
+  A small Windows tray app for the SteelSeries Arctis Nova Pro Wireless. When the headset turns off
+  or leaves radio range, it moves the Sonar monitoring output to your speakers. When the headset
+  comes back, it moves the sound back to the headset.
+</p>
+
+<p align="center">
+  <a href="https://github.com/mathis-emaille/NovaSwitch/releases/latest">Download</a> ·
+  <a href="#use">Use</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#build-from-source">Build</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/mathis-emaille/NovaSwitch/releases/latest"><img src="https://img.shields.io/github/v/release/mathis-emaille/NovaSwitch?label=release" alt="Latest release"></a>
+  <a href="https://github.com/mathis-emaille/NovaSwitch/releases"><img src="https://img.shields.io/github/downloads/mathis-emaille/NovaSwitch/total" alt="Downloads"></a>
+  <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6?logo=windows&logoColor=white" alt="Windows 10 and 11">
+  <img src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white" alt=".NET 10">
+  <a href="https://paypal.me/MathisEma"><img src="https://img.shields.io/badge/PayPal-Support%20the%20project-00457C?logo=paypal&logoColor=white" alt="Support on PayPal"></a>
+</p>
+
+---
 
 ## Requirements
 
@@ -12,26 +36,30 @@ NovaSwitch is a small Windows tray app for the SteelSeries Arctis Nova Pro Wirel
 
 ## Install
 
-Download `NovaSwitch-Setup.exe` from the [latest release](https://github.com/mathis-emaille/NovaSwitch/releases/latest) and run it. NovaSwitch starts in the notification area with a teal headset icon.
+Download `NovaSwitch-Setup.exe` from the [latest release](https://github.com/mathis-emaille/NovaSwitch/releases/latest) and run it. NovaSwitch starts in the notification area with the NovaSwitch icon, and starts with Windows by default.
 
 ## Use
 
-Click the tray icon to open the menu. The menu labels are in French.
+Click the tray icon to open the NovaSwitch panel. Click anywhere else or press `Esc` to close it. The labels are in French.
 
-| Menu item | Meaning |
+<p align="center"><img src="docs/assets/menu.png" alt="The NovaSwitch tray panel" width="340"></p>
+
+| Item | Meaning |
 | --- | --- |
 | Casque connecté | Output to use while the headset is connected |
 | Casque déconnecté | Output to use while the headset is disconnected |
 | Bascule automatique | Turn automatic switching on or off |
-| Démarrer avec Windows | Start NovaSwitch when you sign in |
+| Démarrer avec Windows | Start NovaSwitch when you sign in. On by default |
 | Statistiques d’utilisation | Send basic usage statistics |
-| Rechercher une mise à jour | Check GitHub Releases |
+| Mises à jour | Check GitHub Releases |
 | Actualiser | Reconnect to GG and reload the output list |
 | Quitter | Exit. The current routing stays as it is |
 
-The first line of the menu shows the current state, for example `Connecté → Headset`.
+The top of the panel shows the current state, for example `Connecté → Headset`.
 
 ## How it works
+
+![The five steps NovaSwitch runs](docs/assets/how-it-works.svg)
 
 1. **Find GG.** NovaSwitch reads `%PROGRAMDATA%\SteelSeries\GG\coreProps.json` to get the local addresses of the GG engine and of Sonar. It only accepts `127.0.0.1` endpoints.
 2. **Read the radio link.** Every 500 ms it asks the GG engine for `/v1/wirelessDeviceConnectionStatus` and reads `isConnected` for the Nova Pro base station. This is the radio link between the headset and its base, not a USB or Windows audio device state.
@@ -43,11 +71,11 @@ Only the monitoring output changes. The streaming mix and every other Sonar sett
 
 ## Updates
 
-Once the repository is public, NovaSwitch checks GitHub Releases for a newer version and tells you when one is available. Select **Installer la mise à jour** in the tray menu to download the installer, verify its SHA-256 digest and open it.
+Once the repository is public, NovaSwitch checks GitHub Releases for a newer version and tells you when one is available. Select **Installer** at the bottom of the panel to download the installer, verify its SHA-256 digest and open it.
 
 ## Usage statistics
 
-The optional usage ping sends the app name, a persistent random installation ID, the app version and the UI language to the Apps Stats service. It runs shortly after launch and every 12 hours. Usage statistics are enabled by default. Turn off **Statistiques d’utilisation** from the tray menu to opt out.
+The optional usage ping sends the app name, a persistent random installation ID, the app version and the UI language to the Apps Stats service. It runs shortly after launch and every 12 hours. Usage statistics are enabled by default. Turn off **Statistiques d’utilisation** in the panel to opt out.
 
 ## Settings and uninstall
 
@@ -63,13 +91,14 @@ With the .NET 10 SDK on Windows, run from PowerShell:
 .\install.ps1
 ```
 
-This publishes the app to `%LOCALAPPDATA%\Programs\NovaSwitch`, creates a Start menu shortcut and starts it. NovaSwitch detects the headset playback endpoint and looks for a speakers endpoint. You can pick both outputs from the tray menu.
+This publishes the app to `%LOCALAPPDATA%\Programs\NovaSwitch`, creates a Start menu shortcut and starts it. NovaSwitch detects the headset playback endpoint and looks for a speakers endpoint. You can pick both outputs from the panel.
 
 With NSIS installed, run `.\installer\build.ps1` for the self-contained x64 installer. GitHub Actions builds it on pushes and pull requests. A tag matching the version in the project file publishes it to Releases.
 
 | File | Role |
 | --- | --- |
-| `Program.cs` | Tray menu, polling and switching logic |
+| `Program.cs` | Tray icon, polling and switching logic |
+| `Flyout.cs` | Tray panel |
 | `Sonar.cs` | Calls to the local GG and Sonar APIs |
 | `Config.cs` | Settings model and storage |
 
@@ -83,14 +112,19 @@ dotnet run -- --check "$PWD\check.txt"
 
 This reads the link state and the monitoring output and writes them to `check.txt`. To test a real transition, mute the source, turn the headset off and on, and watch the personal output in Sonar at each step.
 
-### Diagram
+### README visuals
 
-`docs/how-it-works.gif` is generated by `docs/make_diagram.py`:
+`docs/assets/header.svg` and `docs/assets/how-it-works.svg` are animated SVGs generated by `docs/assets/build-headers.py`. Edit the script and rerun it, never the SVGs by hand:
+
+The logo comes from `docs/assets/build-logo.py` (needs Pillow). It writes `docs/assets/logo.svg`, `docs/assets/logo.png` and `Nova.ico`, which is the app, tray and installer icon. Run it first, since the header embeds the logo:
 
 ```powershell
 pip install Pillow
-python docs/make_diagram.py
+python docs/assets/build-logo.py
+python docs/assets/build-headers.py
 ```
+
+`docs/assets/menu.png` is rendered by the app itself, with sample content: `NovaSwitch.exe --preview docs\assets\menu.png`.
 
 ## Disclaimer
 
