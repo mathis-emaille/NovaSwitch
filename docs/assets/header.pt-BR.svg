@@ -1,35 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-label="NovaSwitch: o áudio do Sonar segue o seu headset Arctis Nova Pro">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-label="NovaSwitch: seu som segue o seu headset Arctis Nova Pro">
 <style>
   text { font-family: "Segoe UI", system-ui, -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif; }
   .h1 { font-size: 54px; font-weight: 700; fill: #f4f4f6; letter-spacing: -1px; }
   .tag { font-size: 22px; fill: #e8e8f0; font-weight: 600; }
   .sub { font-size: 16px; fill: #8b8b9e; }
-  .t { font-size: 14px; fill: #ececef; font-weight: 600; }
-  .m { font-size: 12px; fill: #8b8b9e; font-family: Consolas, ui-monospace, monospace; }
-  .s { font-size: 12px; fill: #8b8b9e; }
+  .t { font-size: 15px; fill: #f0f0f4; font-weight: 600; }
+  .s { font-size: 13px; fill: #96969f; }
   .on { animation: on 10s cubic-bezier(.22,1,.36,1) infinite; }
   @keyframes on { 0%, 40% { opacity: 1; } 45%, 88% { opacity: 0; } 93%, 100% { opacity: 1; } }
   .off { opacity: 0; animation: off 10s cubic-bezier(.22,1,.36,1) infinite; }
   @keyframes off { 0%, 40% { opacity: 0; } 45%, 88% { opacity: 1; } 93%, 100% { opacity: 0; } }
-  .flow { stroke-dasharray: 6 8; animation: flow .8s linear infinite; }
-  @keyframes flow { to { stroke-dashoffset: -14; } }
-  .wave { transform-box: fill-box; transform-origin: left center; animation: wave 1.6s ease-out infinite; }
-  @keyframes wave { 0% { opacity: 0; transform: scale(.6); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.25); } }
-  .poll { animation: poll .5s ease-in-out infinite alternate; }
-  @keyframes poll { from { opacity: .35; } to { opacity: 1; } }
-  .confirm { opacity: 0; animation: confirm 10s ease-out infinite; }
-  @keyframes confirm { 0%, 40% { opacity: 0; } 41%, 44% { opacity: 1; } 46%, 88% { opacity: 0; } 89%, 92% { opacity: 1; } 94%, 100% { opacity: 0; } }
+  .flow { stroke-dasharray: 5 7; animation: flow .9s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -12; } }
   .toast { opacity: 0; animation: toast 10s cubic-bezier(.22,1,.36,1) infinite; }
-  @keyframes toast { 0%, 45% { opacity: 0; transform: translateY(14px); } 50%, 80% { opacity: 1; transform: none; } 86%, 100% { opacity: 0; transform: translateY(14px); } }
-  .breathe { transform-box: fill-box; transform-origin: center; animation: breathe 2.2s ease-in-out infinite; }
-  @keyframes breathe { 50% { transform: scale(1.35); } }
+  @keyframes toast { 0%, 46% { opacity: 0; transform: translateY(10px); } 51%, 82% { opacity: 1; transform: none; } 87%, 100% { opacity: 0; transform: translateY(10px); } }
   @media (prefers-reduced-motion: reduce) {
-    .flow, .wave, .poll, .breathe, .confirm, .toast, .off { animation: none; }
+    .flow, .toast, .off { animation: none; }
     .on { animation: none; opacity: 1; }
   }
 </style>
 <defs>
-  <radialGradient id="glow" cx=".2" cy="0" r=".9"><stop offset="0" stop-color="#818cf8" stop-opacity=".2"/><stop offset="1" stop-color="#818cf8" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glow" cx=".2" cy="0" r=".9"><stop offset="0" stop-color="#767cfa" stop-opacity=".2"/><stop offset="1" stop-color="#767cfa" stop-opacity="0"/></radialGradient>
   <radialGradient id="glow2" cx="1" cy="1" r=".7"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".16"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
 </defs>
 <rect width="1200" height="440" rx="24" fill="#0b0b10"/>
@@ -40,69 +31,49 @@
   <svg x="0" y="-52" width="54" height="54" viewBox="0 0 256 256"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect width="256" height="256" rx="58" fill="url(#lg)"/><rect x="40" y="88" width="176" height="80" rx="40.0" fill="#fff" fill-opacity=".3"/><path d="M176 58 Q191.0 113.0 246 128 Q191.0 143.0 176 198 Q161.0 143.0 106 128 Q161.0 113.0 176 58Z" fill="#fff"/></svg>
   <text x="68" y="-8" class="h1">NovaSwitch</text>
   <text x="0" y="44" class="tag">Seu som segue o seu headset</text>
-  <text x="0" y="74" class="sub">Headset desligado ou fora de alcance: o Sonar muda para as caixas.</text>
+  <text x="0" y="74" class="sub">Headset desligado ou fora de alcance: o som vai para as caixas.</text>
   <text x="0" y="98" class="sub">Ligado de novo: o som volta para o headset.</text>
-  <g transform="translate(0 130)">
-    <rect width="168" height="34" rx="9" fill="#ffffff" fill-opacity=".06" stroke="#ffffff" stroke-opacity=".08"/>
-    <text x="16" y="22" class="sub" style="font-size:13px">Arctis Nova Pro Wireless</text>
-    <rect x="178" width="194" height="34" rx="9" fill="#ffffff" fill-opacity=".06" stroke="#ffffff" stroke-opacity=".08"/>
-    <text x="194" y="22" class="sub" style="font-size:13px">Bandeja do Windows · .NET</text>
-  </g>
+  <g transform="translate(0 130)"><rect x="0" width="200" height="34" rx="9" fill="#ffffff" fill-opacity=".06" stroke="#ffffff" stroke-opacity=".08"/><text x="16" y="22" class="sub" style="font-size:13px">Arctis Nova Pro Wireless</text><rect x="210" width="200" height="34" rx="9" fill="#ffffff" fill-opacity=".06" stroke="#ffffff" stroke-opacity=".08"/><text x="226" y="22" class="sub" style="font-size:13px">Grátis · Windows 10 e 11</text></g>
 </g>
 
 <g transform="translate(600 28)">
-  <rect width="560" height="384" rx="16" fill="#13131b" stroke="#262633"/>
-  <text x="24" y="38" class="t">Sonar · monitoring</text>
-  <g class="on"><rect x="414" y="20" width="122" height="26" rx="13" fill="#818cf8" fill-opacity=".14"/>
-    <circle cx="430" cy="33" r="4.5" fill="#818cf8" class="breathe"/><text x="442" y="38" class="s" style="fill:#818cf8;font-weight:600">headset ligado</text></g>
-  <g class="off"><rect x="414" y="20" width="122" height="26" rx="13" fill="#f85149" fill-opacity=".14"/>
-    <circle cx="430" cy="33" r="4.5" fill="#f85149"/><text x="442" y="38" class="s" style="fill:#f85149;font-weight:600">headset desligado</text></g>
+  <rect width="560" height="384" rx="18" fill="#141418" stroke="#2c2c36"/>
 
-  <!-- headset and radio link -->
-  <g transform="translate(24 76)">
-    <rect width="150" height="96" rx="12" fill="#1a1a24" stroke="#262633"/>
-    <g class="on"><svg x="14" y="30" width="34" height="34" viewBox="0 0 24 24" stroke="#818cf8" ><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2" stroke-width="2.2"/><rect x="3" y="13" width="5" height="7" rx="2" stroke-width="2.2"/><rect x="16" y="13" width="5" height="7" rx="2" stroke-width="2.2"/></g></svg></g><g class="off"><svg x="14" y="30" width="34" height="34" viewBox="0 0 24 24" stroke="#4b4b5c" ><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2" stroke-width="2.2"/><rect x="3" y="13" width="5" height="7" rx="2" stroke-width="2.2"/><rect x="16" y="13" width="5" height="7" rx="2" stroke-width="2.2"/></g></svg></g>
-    <text x="58" y="44" class="t">Nova Pro</text><text x="58" y="62" class="m">sem fio</text>
+  <g transform="translate(28 150)">
+    <rect width="132" height="84" rx="14" fill="#1c1c22" stroke="#2c2c36"/>
+    <svg x="50" y="14" width="32" height="32" viewBox="0 0 24 24" stroke="#f0f0f4"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></g></svg>
+    <text x="66" y="68" class="s" text-anchor="middle" style="fill:#f0f0f4">Seu som</text>
   </g>
-  <g class="on" stroke="#818cf8" stroke-width="2" fill="none" stroke-linecap="round">
-    <path class="wave" d="M92 182 q8 12 0 24"/><path class="wave" style="animation-delay:.4s" d="M100 178 q12 16 0 32"/>
-    <path class="wave" style="animation-delay:.8s" d="M108 174 q16 20 0 40"/>
-  </g>
-  <g class="off"><path d="M90 186 l16 16 M106 186 l-16 16" stroke="#f85149" stroke-width="2.4" stroke-linecap="round"/></g>
-  <g transform="translate(24 222)">
-    <rect width="150" height="80" rx="12" fill="#1a1a24" stroke="#262633"/>
-    <text x="16" y="34" class="t">SteelSeries GG</text>
-    <text x="16" y="56" class="m">isConnected:</text>
-    <text x="108" y="56" class="m on" style="fill:#818cf8">true</text>
-    <text x="108" y="56" class="m off" style="fill:#f85149">false</text>
-  </g>
+  <path d="M160 192 H200" stroke="#767cfa" stroke-width="2" class="flow"/>
 
-  <!-- GG -> NovaSwitch -->
-  <path d="M174 262 H214" stroke="#3a3a4a" stroke-width="2"/>
-  <path d="M174 262 H214" stroke="#818cf8" stroke-width="2" class="flow"/>
-  <g transform="translate(214 214)">
-    <rect width="130" height="96" rx="14" fill="#1a1a24" stroke="#818cf8" stroke-opacity=".5"/>
-    <text x="65" y="40" class="t" text-anchor="middle">NovaSwitch</text>
-    <circle cx="36" cy="62" r="3.5" fill="#818cf8" class="poll"/><text x="46" y="66" class="m">500 ms</text>
-    <text x="65" y="86" class="m confirm" text-anchor="middle" style="fill:#f5a623">confirma 150 ms</text>
+  <svg x="200" y="156" width="72" height="72" viewBox="0 0 256 256"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect width="256" height="256" rx="58" fill="url(#lg)"/><rect x="40" y="88" width="176" height="80" rx="40.0" fill="#fff" fill-opacity=".3"/><path d="M176 58 Q191.0 113.0 246 128 Q191.0 143.0 176 198 Q161.0 143.0 106 128 Q161.0 113.0 176 58Z" fill="#fff"/></svg>
+
+  <path d="M272 184 C304 184 300 118 332 118" stroke="#2c2c36" stroke-width="2" fill="none"/>
+  <path d="M272 200 C304 200 300 266 332 266" stroke="#2c2c36" stroke-width="2" fill="none"/>
+  <path d="M272 184 C304 184 300 118 332 118" stroke="#767cfa" stroke-width="2.5" fill="none" class="flow on"/>
+  <path d="M272 200 C304 200 300 266 332 266" stroke="#f59e0b" stroke-width="2.5" fill="none" class="flow off"/>
+
+  <g transform="translate(332 76)">
+    <rect width="200" height="84" rx="14" fill="#1c1c22" stroke="#2c2c36"/>
+    <rect width="200" height="84" rx="14" fill="#767cfa" fill-opacity=".08" stroke="#767cfa" stroke-width="1.5" class="on"/>
+    <g class="on"><svg x="20" y="26" width="32" height="32" viewBox="0 0 24 24" stroke="#767cfa"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="5" height="7" rx="2"/><rect x="16" y="13" width="5" height="7" rx="2"/></g></svg></g><g class="off"><svg x="20" y="26" width="32" height="32" viewBox="0 0 24 24" stroke="#4a4a56"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="5" height="7" rx="2"/><rect x="16" y="13" width="5" height="7" rx="2"/></g></svg></g>
+    <text x="68" y="38" class="t">Headset</text>
+    <g class="on"><circle cx="72" cy="54" r="3.5" fill="#4ade80"/><text x="82" y="59" class="s">Conectado</text></g>
+    <g class="off"><circle cx="72" cy="54" r="3.5" fill="#f87171"/><text x="82" y="59" class="s">Desligado</text></g>
+  </g>
+  <g transform="translate(332 224)">
+    <rect width="200" height="84" rx="14" fill="#1c1c22" stroke="#2c2c36"/>
+    <rect width="200" height="84" rx="14" fill="#f59e0b" fill-opacity=".08" stroke="#f59e0b" stroke-width="1.5" class="off"/>
+    <g class="off"><svg x="20" y="26" width="32" height="32" viewBox="0 0 24 24" stroke="#f59e0b"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"/><circle cx="12" cy="14" r="4"/><circle cx="12" cy="6.5" r="1"/></g></svg></g><g class="on"><svg x="20" y="26" width="32" height="32" viewBox="0 0 24 24" stroke="#4a4a56"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"/><circle cx="12" cy="14" r="4"/><circle cx="12" cy="6.5" r="1"/></g></svg></g>
+    <text x="68" y="38" class="t">Caixas</text>
+    <g class="on"><circle cx="72" cy="54" r="3.5" fill="#4a4a56"/><text x="82" y="59" class="s">Em espera</text></g>
+    <g class="off"><circle cx="72" cy="54" r="3.5" fill="#f59e0b"/><text x="82" y="59" class="s">Tocando</text></g>
   </g>
 
-  <!-- routes -->
-  <path d="M344 250 C380 250 370 116 396 116" stroke="#2a2a38" stroke-width="2" fill="none"/>
-  <path d="M344 274 C380 274 370 304 396 304" stroke="#2a2a38" stroke-width="2" fill="none"/>
-  <path d="M344 250 C380 250 370 116 396 116" stroke="#818cf8" stroke-width="2.5" fill="none" class="flow on"/>
-  <path d="M344 274 C380 274 370 304 396 304" stroke="#f5a623" stroke-width="2.5" fill="none" class="flow off"/>
-  <g transform="translate(396 76)" class=""><rect width="140" height="80" rx="12" fill="#1a1a24" stroke="#262633"/><svg x="14" y="27.0" width="26" height="26" viewBox="0 0 24 24" stroke="#818cf8" ><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2" stroke-width="2.2"/><rect x="3" y="13" width="5" height="7" rx="2" stroke-width="2.2"/><rect x="16" y="13" width="5" height="7" rx="2" stroke-width="2.2"/></g></svg><text x="52" y="38.0" class="t">Headset</text><text x="52" y="56.0" class="m">saída</text></g>
-  <rect x="396" y="76" width="140" height="80" rx="12" fill="#818cf8" fill-opacity=".08" stroke="#818cf8" stroke-width="1.5" class="on"/>
-  <g transform="translate(396 264)" class=""><rect width="140" height="80" rx="12" fill="#1a1a24" stroke="#262633"/><svg x="14" y="27.0" width="26" height="26" viewBox="0 0 24 24" stroke="#f5a623" ><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="3"/><circle cx="12" cy="14" r="4"/><circle cx="12" cy="6.5" r="1"/></g></svg><text x="52" y="38.0" class="t">Caixas</text><text x="52" y="56.0" class="m">saída</text></g>
-  <rect x="396" y="264" width="140" height="80" rx="12" fill="#f5a623" fill-opacity=".08" stroke="#f5a623" stroke-width="1.5" class="off"/>
-
-  <!-- toast -->
-  <g transform="translate(24 318)"><g class="toast">
-    <rect width="320" height="50" rx="10" fill="#202028" stroke="#ffffff" stroke-opacity=".1"/>
-    <svg x="12" y="13" width="24" height="24" viewBox="0 0 24 24" stroke="#f5a623" ><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="3"/><circle cx="12" cy="14" r="4"/><circle cx="12" cy="6.5" r="1"/></g></svg>
-    <text x="46" y="22" class="t" style="font-size:13px">Headset desconectado → Caixas</text>
-    <text x="46" y="39" class="m" style="font-size:11px">PUT /streamRedirections/monitoring</text>
+  <g transform="translate(28 322)"><g class="toast">
+    <rect width="504" height="40" rx="10" fill="#1c1c22" stroke="#2c2c36"/>
+    <svg x="14" y="10" width="20" height="20" viewBox="0 0 24 24" stroke="#f59e0b"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"/><circle cx="12" cy="14" r="4"/><circle cx="12" cy="6.5" r="1"/></g></svg>
+    <text x="44" y="25" class="s" style="fill:#f0f0f4">Headset desligado: o som foi para as caixas</text>
   </g></g>
 </g>
 </svg>
