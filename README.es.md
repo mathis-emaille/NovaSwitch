@@ -41,7 +41,22 @@
 
 - Windows 10 u 11 (x64)
 - SteelSeries GG con Sonar en modo Streamer
-- Arctis Nova Pro Wireless (estación base `arctis_nova_pro_wireless_tx`)
+- Arctis Nova Pro Wireless u otros auriculares inalámbricos SteelSeries (consulta [Compatibilidad](#compatibilidad))
+
+## Compatibilidad
+
+NovaSwitch lee el estado del enlace que SteelSeries GG indica para un transmisor inalámbrico. GG trata igual una estación base y un dongle USB (un transmisor emparejado con unos auriculares), así que el método no se limita a las estaciones base. NovaSwitch detecta los auriculares inalámbricos que indica GG y los recuerda. Si GG indica varios, elige uno con **Auriculares** en el panel. Solo se han probado los Arctis Nova Pro Wireless; los demás modelos son experimentales.
+
+| Auriculares | Transmisor | Estado |
+| --- | --- | --- |
+| Arctis Nova Pro Wireless (PC, PlayStation) | Estación base | Compatibles y probados |
+| Arctis Nova Pro Wireless para Xbox (negro, blanco) | Estación base | Experimental: misma estación base, detección automática |
+| Arctis Nova Pro Omni | Transmisor | Experimental, sin probar |
+| Arctis Nova Elite | Game Hub | Experimental, sin probar |
+| Arctis Nova 7, Nova 5, Nova 4, Nova 3 Wireless, Arctis 7+, Arctis 9 | Dongle USB | Experimental, sin probar. GG presenta estos dongles como estaciones base |
+| Arctis Pro Wireless (2017) | Estación base | Poco probable: GG no los gestiona como un par de transmisor y auriculares |
+
+Si tienes alguno de estos auriculares, cuéntanos si funciona: ejecuta el [diagnóstico](#diagnóstico) y abre una issue con el resultado.
 
 ## Instalación
 
@@ -49,7 +64,7 @@ Descarga `NovaSwitch-Setup.exe` desde la [última versión](https://github.com/m
 
 ## Uso
 
-Haz clic en el icono para abrir el panel de NovaSwitch. Haz clic en cualquier otro sitio o pulsa `Esc` para cerrarlo. El panel sigue el idioma de Windows: inglés, francés, español, alemán, portugués o chino, y si no, inglés.
+Haz clic en el icono para abrir el panel de NovaSwitch. Haz clic en cualquier otro sitio o pulsa `Esc` para cerrarlo. El panel sigue el idioma de Windows (inglés, francés, español, alemán, portugués o chino, y si no, inglés). También puedes elegir un idioma en **Idioma** en el panel.
 
 <p align="center"><img src="docs/assets/menu.es.png" alt="El panel de NovaSwitch" width="340"></p>
 
@@ -58,6 +73,7 @@ Haz clic en el icono para abrir el panel de NovaSwitch. Haz clic en cualquier ot
 | Auriculares conectados | Salida que se usa con los auriculares conectados |
 | Auriculares desconectados | Salida que se usa con los auriculares desconectados |
 | Cambio automático | Activa o desactiva el cambio automático |
+| Idioma | Idioma del panel. Automático sigue a Windows |
 | Iniciar con Windows | Inicia NovaSwitch al iniciar sesión. Activado por defecto |
 | Estadísticas de uso | Envía estadísticas de uso básicas |
 | Actualizaciones | Busca versiones en GitHub Releases |

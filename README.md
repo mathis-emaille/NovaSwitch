@@ -41,7 +41,22 @@
 
 - Windows 10 or 11 (x64)
 - SteelSeries GG with Sonar running in Streamer mode
-- Arctis Nova Pro Wireless (base station `arctis_nova_pro_wireless_tx`)
+- Arctis Nova Pro Wireless, or another SteelSeries wireless headset (see [Compatibility](#compatibility))
+
+## Compatibility
+
+NovaSwitch reads the link state that SteelSeries GG reports for a wireless transmitter. GG treats a base station and a USB dongle the same way (a transmitter paired with a headset), so the approach is not limited to base stations. NovaSwitch detects the wireless headset that GG reports and remembers it. If GG reports several, choose one with **Headset** in the panel. Only the Arctis Nova Pro Wireless has been tested; the other models are experimental.
+
+| Headset | Transmitter | Status |
+| --- | --- | --- |
+| Arctis Nova Pro Wireless (PC, PlayStation) | Base station | Supported and tested |
+| Arctis Nova Pro Wireless for Xbox (black, white) | Base station | Experimental: same base station, detected automatically |
+| Arctis Nova Pro Omni | Transmitter | Experimental, not tested |
+| Arctis Nova Elite | Game Hub | Experimental, not tested |
+| Arctis Nova 7, Nova 5, Nova 4, Nova 3 Wireless, Arctis 7+, Arctis 9 | USB dongle | Experimental, not tested. GG reports these dongles like base stations |
+| Arctis Pro Wireless (2017) | Base station | Unlikely: GG does not handle it as a transmitter and headset pair |
+
+If you own one of these headsets, tell us whether it works: run the [diagnostics](#diagnostics) and open an issue with the result.
 
 ## Install
 
@@ -49,7 +64,7 @@ Download `NovaSwitch-Setup.exe` from the [latest release](https://github.com/mat
 
 ## Use
 
-Click the tray icon to open the NovaSwitch panel. Click anywhere else or press `Esc` to close it. The panel follows the Windows display language: English, French, Spanish, German, Portuguese or Chinese, and English otherwise.
+Click the tray icon to open the NovaSwitch panel. Click anywhere else or press `Esc` to close it. The panel follows the Windows display language (English, French, Spanish, German, Portuguese or Chinese, and English otherwise). You can also pick a language under **Language** in the panel.
 
 <p align="center"><img src="docs/assets/menu.png" alt="The NovaSwitch tray panel" width="340"></p>
 
@@ -58,6 +73,7 @@ Click the tray icon to open the NovaSwitch panel. Click anywhere else or press `
 | Headset connected | Output to use while the headset is connected |
 | Headset disconnected | Output to use while the headset is disconnected |
 | Automatic switching | Turn automatic switching on or off |
+| Language | Panel language. Automatic follows Windows |
 | Start with Windows | Start NovaSwitch when you sign in. On by default |
 | Usage statistics | Send basic usage statistics |
 | Updates | Check GitHub Releases |

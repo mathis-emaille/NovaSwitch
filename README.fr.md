@@ -41,7 +41,22 @@
 
 - Windows 10 ou 11 (x64)
 - SteelSeries GG avec Sonar en mode Streamer
-- Arctis Nova Pro Wireless (station de base `arctis_nova_pro_wireless_tx`)
+- Arctis Nova Pro Wireless, ou un autre casque sans fil SteelSeries (voir [Compatibilité](#compatibilité))
+
+## Compatibilité
+
+NovaSwitch lit l'état de liaison que SteelSeries GG indique pour un émetteur sans fil. GG traite une station de base et un dongle USB de la même façon (un émetteur appairé à un casque) : le principe ne se limite donc pas aux stations de base. NovaSwitch détecte le casque sans fil que GG signale et le retient. Si GG en signale plusieurs, choisis-le avec **Casque** dans le panneau. Seul l'Arctis Nova Pro Wireless a été testé : les autres modèles sont expérimentaux.
+
+| Casque | Émetteur | État |
+| --- | --- | --- |
+| Arctis Nova Pro Wireless (PC, PlayStation) | Station de base | Pris en charge et testé |
+| Arctis Nova Pro Wireless pour Xbox (noir, blanc) | Station de base | Expérimental : même station de base, détecté automatiquement |
+| Arctis Nova Pro Omni | Émetteur | Expérimental, non testé |
+| Arctis Nova Elite | Game Hub | Expérimental, non testé |
+| Arctis Nova 7, Nova 5, Nova 4, Nova 3 Wireless, Arctis 7+, Arctis 9 | Dongle USB | Expérimental, non testé. GG présente ces dongles comme des stations de base |
+| Arctis Pro Wireless (2017) | Station de base | Peu probable : GG ne le gère pas comme une paire émetteur et casque |
+
+Si tu as l'un de ces casques, dis-nous s'il fonctionne : lance le [diagnostic](#diagnostic) et ouvre une issue avec le résultat.
 
 ## Installation
 
@@ -49,7 +64,7 @@ Télécharge `NovaSwitch-Setup.exe` depuis la [dernière version](https://github
 
 ## Utilisation
 
-Clique sur l'icône pour ouvrir le panneau NovaSwitch. Clique ailleurs ou appuie sur `Échap` pour le fermer. Le panneau suit la langue d'affichage de Windows : anglais, français, espagnol, allemand, portugais ou chinois, et anglais sinon.
+Clique sur l'icône pour ouvrir le panneau NovaSwitch. Clique ailleurs ou appuie sur `Échap` pour le fermer. Le panneau suit la langue d'affichage de Windows (anglais, français, espagnol, allemand, portugais ou chinois, et anglais sinon). Tu peux aussi choisir une langue dans **Langue** dans le panneau.
 
 <p align="center"><img src="docs/assets/menu.fr.png" alt="Le panneau NovaSwitch" width="340"></p>
 
@@ -58,6 +73,7 @@ Clique sur l'icône pour ouvrir le panneau NovaSwitch. Clique ailleurs ou appuie
 | Casque connecté | Sortie à utiliser quand le casque est connecté |
 | Casque déconnecté | Sortie à utiliser quand le casque est déconnecté |
 | Bascule automatique | Active ou coupe la bascule automatique |
+| Langue | Langue du panneau. Automatique suit Windows |
 | Démarrer avec Windows | Lance NovaSwitch à l'ouverture de session. Activé par défaut |
 | Statistiques d’utilisation | Envoie des statistiques d'utilisation de base |
 | Mises à jour | Vérifie les versions sur GitHub Releases |

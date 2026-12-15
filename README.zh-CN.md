@@ -40,7 +40,22 @@
 
 - Windows 10 或 11（x64）
 - SteelSeries GG，且 Sonar 运行在 Streamer 模式
-- Arctis Nova Pro Wireless（基站 `arctis_nova_pro_wireless_tx`）
+- Arctis Nova Pro Wireless 或其他 SteelSeries 无线耳机（见[兼容性](#兼容性)）
+
+## 兼容性
+
+NovaSwitch 读取 SteelSeries GG 为无线发射器报告的连接状态。GG 对基站和 USB 接收器的处理方式相同（一个发射器与一副耳机配对），因此这一方法并不局限于基站。NovaSwitch 会自动检测 GG 报告的无线耳机并记住它。如果 GG 报告了多副耳机，请在面板的 **耳机** 中选择。目前只测试过 Arctis Nova Pro Wireless，其他型号均为实验性支持。
+
+| 耳机 | 发射器 | 状态 |
+| --- | --- | --- |
+| Arctis Nova Pro Wireless（PC、PlayStation） | 基站 | 已支持并测试 |
+| Arctis Nova Pro Wireless for Xbox（黑色、白色） | 基站 | 实验性：基站相同，可自动检测 |
+| Arctis Nova Pro Omni | 发射器 | 实验性，未测试 |
+| Arctis Nova Elite | Game Hub | 实验性，未测试 |
+| Arctis Nova 7、Nova 5、Nova 4、Nova 3 Wireless、Arctis 7+、Arctis 9 | USB 接收器 | 实验性，未测试。GG 报告这些接收器的方式与基站相同 |
+| Arctis Pro Wireless（2017） | 基站 | 可能性低：GG 不把它当作发射器与耳机的组合来处理 |
+
+如果你有上述耳机，欢迎告诉我们是否可用：运行[诊断](#诊断)，并附上结果提交 issue。
 
 ## 安装
 
@@ -48,7 +63,7 @@
 
 ## 使用
 
-点击托盘图标打开 NovaSwitch 面板。点击其他任意位置或按 `Esc` 关闭。面板跟随 Windows 显示语言：英语、法语、西班牙语、德语、葡萄牙语或中文，其他语言显示为英语。
+点击托盘图标打开 NovaSwitch 面板。点击其他任意位置或按 `Esc` 关闭。面板默认跟随 Windows 显示语言（英语、法语、西班牙语、德语、葡萄牙语或中文，其他语言显示为英语）。也可以在面板的 **语言** 中选择语言。
 
 <p align="center"><img src="docs/assets/menu.zh-CN.png" alt="NovaSwitch 托盘面板" width="340"></p>
 
@@ -57,6 +72,7 @@
 | 耳机已连接 | 耳机连接时使用的输出 |
 | 耳机已断开 | 耳机断开时使用的输出 |
 | 自动切换 | 开启或关闭自动切换 |
+| 语言 | 面板语言，“自动”跟随 Windows |
 | 随 Windows 启动 | 登录时启动 NovaSwitch，默认开启 |
 | 使用统计 | 发送基本使用统计 |
 | 检查更新 | 在 GitHub Releases 检查新版本 |

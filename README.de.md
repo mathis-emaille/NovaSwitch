@@ -41,7 +41,22 @@
 
 - Windows 10 oder 11 (x64)
 - SteelSeries GG mit Sonar im Streamer-Modus
-- Arctis Nova Pro Wireless (Basisstation `arctis_nova_pro_wireless_tx`)
+- Arctis Nova Pro Wireless oder ein anderes kabelloses SteelSeries-Headset (siehe [Kompatibilität](#kompatibilität))
+
+## Kompatibilität
+
+NovaSwitch liest den Verbindungsstatus, den SteelSeries GG für einen Funksender meldet. GG behandelt eine Basisstation und einen USB-Dongle gleich (ein Sender, gekoppelt mit einem Headset), der Ansatz ist also nicht auf Basisstationen beschränkt. NovaSwitch erkennt das kabellose Headset, das GG meldet, und merkt es sich. Meldet GG mehrere, wähle eines unter **Headset** im Panel. Nur das Arctis Nova Pro Wireless ist getestet; die anderen Modelle sind experimentell.
+
+| Headset | Sender | Status |
+| --- | --- | --- |
+| Arctis Nova Pro Wireless (PC, PlayStation) | Basisstation | Unterstützt und getestet |
+| Arctis Nova Pro Wireless für Xbox (schwarz, weiß) | Basisstation | Experimentell: gleiche Basisstation, automatisch erkannt |
+| Arctis Nova Pro Omni | Sender | Experimentell, nicht getestet |
+| Arctis Nova Elite | Game Hub | Experimentell, nicht getestet |
+| Arctis Nova 7, Nova 5, Nova 4, Nova 3 Wireless, Arctis 7+, Arctis 9 | USB-Dongle | Experimentell, nicht getestet. GG meldet diese Dongles wie Basisstationen |
+| Arctis Pro Wireless (2017) | Basisstation | Unwahrscheinlich: GG behandelt es nicht als Paar aus Sender und Headset |
+
+Wenn du eines dieser Headsets hast, sag uns, ob es funktioniert: Führe die [Diagnose](#diagnose) aus und eröffne ein Issue mit dem Ergebnis.
 
 ## Installation
 
@@ -49,7 +64,7 @@ Lade `NovaSwitch-Setup.exe` aus der [neuesten Version](https://github.com/mathis
 
 ## Verwendung
 
-Klicke auf das Symbol, um das NovaSwitch-Panel zu öffnen. Klicke woanders hin oder drücke `Esc`, um es zu schließen. Das Panel folgt der Anzeigesprache von Windows: Englisch, Französisch, Spanisch, Deutsch, Portugiesisch oder Chinesisch, sonst Englisch.
+Klicke auf das Symbol, um das NovaSwitch-Panel zu öffnen. Klicke woanders hin oder drücke `Esc`, um es zu schließen. Das Panel folgt der Anzeigesprache von Windows (Englisch, Französisch, Spanisch, Deutsch, Portugiesisch oder Chinesisch, sonst Englisch). Du kannst die Sprache auch unter **Sprache** im Panel wählen.
 
 <p align="center"><img src="docs/assets/menu.de.png" alt="Das NovaSwitch-Panel" width="340"></p>
 
@@ -58,6 +73,7 @@ Klicke auf das Symbol, um das NovaSwitch-Panel zu öffnen. Klicke woanders hin o
 | Headset verbunden | Ausgabe, solange das Headset verbunden ist |
 | Headset getrennt | Ausgabe, solange das Headset getrennt ist |
 | Automatisch umschalten | Automatisches Umschalten ein- oder ausschalten |
+| Sprache | Sprache des Panels. Automatisch folgt Windows |
 | Mit Windows starten | NovaSwitch bei der Anmeldung starten. Standardmäßig an |
 | Nutzungsstatistiken | Einfache Nutzungsstatistiken senden |
 | Updates | Nach Versionen auf GitHub Releases suchen |

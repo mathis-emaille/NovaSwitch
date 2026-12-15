@@ -41,7 +41,22 @@
 
 - Windows 10 ou 11 (x64)
 - SteelSeries GG com o Sonar no modo Streamer
-- Arctis Nova Pro Wireless (estação base `arctis_nova_pro_wireless_tx`)
+- Arctis Nova Pro Wireless ou outro headset sem fio SteelSeries (veja [Compatibilidade](#compatibilidade))
+
+## Compatibilidade
+
+O NovaSwitch lê o estado do link que o SteelSeries GG informa para um transmissor sem fio. O GG trata uma estação base e um dongle USB da mesma forma (um transmissor pareado com um headset), então a ideia não se limita às estações base. O NovaSwitch detecta o headset sem fio que o GG informa e o memoriza. Se o GG informar vários, escolha um em **Headset** no painel. Só o Arctis Nova Pro Wireless foi testado; os outros modelos são experimentais.
+
+| Headset | Transmissor | Situação |
+| --- | --- | --- |
+| Arctis Nova Pro Wireless (PC, PlayStation) | Estação base | Compatível e testado |
+| Arctis Nova Pro Wireless para Xbox (preto, branco) | Estação base | Experimental: mesma estação base, detectado automaticamente |
+| Arctis Nova Pro Omni | Transmissor | Experimental, não testado |
+| Arctis Nova Elite | Game Hub | Experimental, não testado |
+| Arctis Nova 7, Nova 5, Nova 4, Nova 3 Wireless, Arctis 7+, Arctis 9 | Dongle USB | Experimental, não testado. O GG informa esses dongles como estações base |
+| Arctis Pro Wireless (2017) | Estação base | Improvável: o GG não o trata como um par de transmissor e headset |
+
+Se você tem um desses headsets, conte se funciona: rode o [diagnóstico](#diagnóstico) e abra uma issue com o resultado.
 
 ## Instalação
 
@@ -49,7 +64,7 @@ Baixe o `NovaSwitch-Setup.exe` na [versão mais recente](https://github.com/math
 
 ## Uso
 
-Clique no ícone para abrir o painel do NovaSwitch. Clique em qualquer outro lugar ou pressione `Esc` para fechar. O painel segue o idioma de exibição do Windows: inglês, francês, espanhol, alemão, português ou chinês, e inglês nos demais casos.
+Clique no ícone para abrir o painel do NovaSwitch. Clique em qualquer outro lugar ou pressione `Esc` para fechar. O painel segue o idioma de exibição do Windows (inglês, francês, espanhol, alemão, português ou chinês, e inglês nos demais casos). Você também pode escolher um idioma em **Idioma** no painel.
 
 <p align="center"><img src="docs/assets/menu.pt-BR.png" alt="O painel do NovaSwitch" width="340"></p>
 
@@ -58,6 +73,7 @@ Clique no ícone para abrir o painel do NovaSwitch. Clique em qualquer outro lug
 | Headset conectado | Saída usada com o headset conectado |
 | Headset desconectado | Saída usada com o headset desconectado |
 | Troca automática | Liga ou desliga a troca automática |
+| Idioma | Idioma do painel. Automático segue o Windows |
 | Iniciar com o Windows | Inicia o NovaSwitch quando você entra no Windows. Ligado por padrão |
 | Estatísticas de uso | Envia estatísticas de uso básicas |
 | Atualizações | Procura versões no GitHub Releases |
