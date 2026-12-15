@@ -47,7 +47,7 @@ sealed class Flyout : Form
 
     public Flyout(Icon icon)
     {
-        using var big = new Icon(icon, 64, 64);
+        using var big = new Icon(icon, 128, 128);
         logo = big.ToBitmap();
         FormBorderStyle = FormBorderStyle.None;
         ShowInTaskbar = false;
@@ -63,7 +63,9 @@ sealed class Flyout : Form
         get { var p = base.CreateParams; p.ExStyle |= 0x80; return p; } // WS_EX_TOOLWINDOW: no Alt+Tab entry
     }
 
-    int S(float v) => (int)Math.Round(v * DeviceDpi / 96f);
+    float? scale; // set by Preview to render at a fixed scale
+    float Factor => scale ?? DeviceDpi / 96f;
+    int S(float v) => (int)Math.Round(v * Factor);
 
     void Fonts()
     {
@@ -72,10 +74,12 @@ sealed class Flyout : Form
         using (var probe = new Font("Segoe UI Variable Text", 10))
             family = probe.Name == "Segoe UI Variable Text" ? probe.Name : "Segoe UI";
         string strong = family == "Segoe UI" ? "Segoe UI Semibold" : "Segoe UI Variable Text Semibold";
-        regular = new Font(family, 9.75f, FontStyle.Regular, GraphicsUnit.Point);
-        semibold = new Font(strong, 9.75f, FontStyle.Regular, GraphicsUnit.Point);
-        if (semibold.Name != strong) { semibold.Dispose(); semibold = new Font(family, 9.75f, FontStyle.Bold, GraphicsUnit.Point); }
-        small = new Font(family, 8.5f, FontStyle.Regular, GraphicsUnit.Point);
+        // Pixel sizes scaled by hand, so the panel and its --preview render follow the same scale.
+        float body = 13f * Factor, note = 11.3f * Factor;
+        regular = new Font(family, body, FontStyle.Regular, GraphicsUnit.Pixel);
+        semibold = new Font(strong, body, FontStyle.Regular, GraphicsUnit.Pixel);
+        if (semibold.Name != strong) { semibold.Dispose(); semibold = new Font(family, body, FontStyle.Bold, GraphicsUnit.Pixel); }
+        small = new Font(family, note, FontStyle.Regular, GraphicsUnit.Pixel);
     }
 
     protected override void OnHandleCreated(EventArgs e)
@@ -329,8 +333,9 @@ sealed class Flyout : Form
     /// <summary>Renders the panel with sample content, for docs and visual checks (--preview).</summary>
     public static Bitmap Preview(Icon icon)
     {
-        using var f = new Flyout(icon);
+        using var f = new Flyout(icon) { scale = 2 };
         f.CreateControl();
+        f.Fonts();
         var l = L10n.Current;
         f.SetStatus(l.Connected + " → Arctis Nova Pro Wireless", Green);
         f.items = new FlyItem[] {
@@ -340,6 +345,7 @@ sealed class Flyout : Form
             new(FlyKind.Option, "Speakers (Realtek Audio)", On: true, Click: () => { }),
             new(FlyKind.Option, "Arctis Nova Pro Wireless", Click: () => { }),
             new(FlyKind.Section, l.Options),
+            new(FlyKind.Choice, l.Language, l.Automatic, Click: () => { }),
             new(FlyKind.Toggle, l.AutoSwitch, On: true, Click: () => { }),
             new(FlyKind.Toggle, l.StartWithWindows, On: true, Click: () => { }),
             new(FlyKind.Toggle, l.UsageStats, Click: () => { }),
@@ -349,11 +355,31 @@ sealed class Flyout : Form
         };
         int height = f.Measure();
         f.ClientSize = new Size(f.S(PanelWidth), height);
-        f.hover = 7;
-        var bmp = new Bitmap(f.ClientSize.Width, height);
+        int w = f.ClientSize.Width;
+        using var panel = new Bitmap(w, height);
+        using (var pg = Graphics.FromImage(panel)) {
+            pg.Clear(Back);
+            f.OnPaint(new PaintEventArgs(pg, new Rectangle(0, 0, w, height)));
+        }
+        // Frame it like the real window: transparent margin, soft shadow, rounded corners, border.
+        int m = f.S(24), radius = f.S(8);
+        var bmp = new Bitmap(w + m * 2, height + m * 2);
         using var g = Graphics.FromImage(bmp);
-        g.Clear(Back);
-        f.OnPaint(new PaintEventArgs(g, new Rectangle(Point.Empty, bmp.Size)));
+        g.SmoothingMode = SmoothingMode.AntiAlias;
+        g.Clear(Color.Transparent);
+        for (int i = 12; i >= 1; i--) {
+            float spread = f.S(i * 1.5f);
+            var r = new RectangleF(m - spread, m - spread + f.S(6), w + spread * 2, height + spread * 2);
+            Fill(g, r, radius + spread, Color.FromArgb(4, 0, 0, 0));
+        }
+        var box = new RectangleF(m, m, w, height);
+        using (var clip = Round(box, radius)) {
+            g.SetClip(clip);
+            g.DrawImage(panel, m, m);
+            g.ResetClip();
+            using var pen = new Pen(Line, f.S(1));
+            g.DrawPath(pen, clip);
+        }
         return bmp;
     }
 
