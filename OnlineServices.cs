@@ -39,7 +39,7 @@ sealed class OnlineServices
             if (digest is { Length: 71 } && digest.StartsWith("sha256:"))
                 return new Update(tag, digest[7..]);
         }
-        throw new InvalidDataException("Le fichier de mise à jour ou son empreinte est absent.");
+        throw new InvalidDataException(L10n.Current.UpdateMissing);
     }
 
     public async Task Install(Update update)
@@ -58,7 +58,7 @@ sealed class OnlineServices
             {
                 string hash = Convert.ToHexString(await SHA256.HashDataAsync(input, timeout.Token));
                 if (!hash.Equals(update.Hash, StringComparison.OrdinalIgnoreCase))
-                    throw new InvalidDataException("L’empreinte de la mise à jour est incorrecte.");
+                    throw new InvalidDataException(L10n.Current.UpdateDigestWrong);
             }
             Process.Start(new ProcessStartInfo(file) { UseShellExecute = true });
         }

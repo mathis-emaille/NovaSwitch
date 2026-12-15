@@ -12,7 +12,13 @@ RequestExecutionLevel user
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
+; English first: it is the fallback. NSIS picks the Windows display language when it is listed.
 !insertmacro MUI_LANGUAGE "English"
+!insertmacro MUI_LANGUAGE "French"
+!insertmacro MUI_LANGUAGE "Spanish"
+!insertmacro MUI_LANGUAGE "German"
+!insertmacro MUI_LANGUAGE "PortugueseBR"
+!insertmacro MUI_LANGUAGE "SimpChinese"
 
 Section "NovaSwitch"
     nsExec::ExecToLog '"$SYSDIR\taskkill.exe" /F /IM NovaSwitch.exe'

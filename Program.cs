@@ -11,9 +11,10 @@ static class Program
             catch (Exception e) { File.WriteAllText(args[1], e.ToString()); }
             return;
         }
-        if (args.Length == 2 && args[0] == "--preview")
+        if (args.Length is 2 or 3 && args[0] == "--preview")
         {
             ApplicationConfiguration.Initialize();
+            if (args.Length == 3) L10n.Use(new System.Globalization.CultureInfo(args[2]));
             using var preview = Flyout.Preview(Icon.ExtractAssociatedIcon(Application.ExecutablePath)!);
             preview.Save(args[1]);
             return;
@@ -80,7 +81,7 @@ sealed class Tray : ApplicationContext
         using (var stream = typeof(Tray).Assembly.GetManifestResourceStream("Nova.ico"))
             appIcon = stream != null ? new Icon(stream) : Icon.ExtractAssociatedIcon(Application.ExecutablePath)!;
         flyout = new Flyout(appIcon);
-        flyout.SetStatus("Connexion à GG…", Flyout.Idle);
+        flyout.SetStatus(L10n.Current.Connecting, Flyout.Idle);
         flyout.VisibleChanged += (_, _) => { if (!flyout.Visible) expanded = null; Refresh(); };
         icon.Icon = new Icon(appIcon, SystemInformation.SmallIconSize);
         icon.MouseUp += (_, e) => { if (e.Button is MouseButtons.Left or MouseButtons.Right) { Refresh(); flyout.Toggle(); } };
@@ -107,12 +108,13 @@ sealed class Tray : ApplicationContext
         } catch (Exception e) { MessageBox.Show(e.Message, "NovaSwitch"); }
     }
 
-    string Name(string? id) => outputs.FirstOrDefault(o => o.Id == id)?.Name ?? "Choisir une sortie";
+    string Name(string? id) => outputs.FirstOrDefault(o => o.Id == id)?.Name ?? L10n.Current.ChooseOutput;
 
     void Refresh()
     {
-        var list = new List<FlyItem> { new(FlyKind.Section, "Sortie audio") };
-        foreach (var (key, label, selected) in new[] { ("on", "Casque connecté", headsetId), ("off", "Casque déconnecté", speakerId) })
+        var l = L10n.Current;
+        var list = new List<FlyItem> { new(FlyKind.Section, l.AudioOutput) };
+        foreach (var (key, label, selected) in new[] { ("on", l.WhenConnected, headsetId), ("off", l.WhenDisconnected, speakerId) })
         {
             list.Add(new(FlyKind.Choice, label, Name(selected), expanded == key, () => {
                 expanded = expanded == key ? null : key;
@@ -125,18 +127,18 @@ sealed class Tray : ApplicationContext
                     Save(key == "on" ? config with { On = output.Id } : config with { Off = output.Id });
                 }));
         }
-        list.Add(new(FlyKind.Section, "Options"));
-        list.Add(new(FlyKind.Toggle, "Bascule automatique", On: config.Enabled,
+        list.Add(new(FlyKind.Section, l.Options));
+        list.Add(new(FlyKind.Toggle, l.AutoSwitch, On: config.Enabled,
             Click: () => Save(config with { Enabled = !config.Enabled })));
-        list.Add(new(FlyKind.Toggle, "Démarrer avec Windows", On: StartupOn(),
+        list.Add(new(FlyKind.Toggle, l.StartWithWindows, On: StartupOn(),
             Click: () => { SetStartup(!StartupOn()); Refresh(); }));
-        list.Add(new(FlyKind.Toggle, "Statistiques d’utilisation", On: config.Telemetry,
+        list.Add(new(FlyKind.Toggle, l.UsageStats, On: config.Telemetry,
             Click: () => Save(config with { Telemetry = !config.Telemetry })));
         list.Add(availableUpdate is { } update
-            ? new(FlyKind.Footer, $"Installer {update.Tag}", Accent: true, Click: async () => await InstallUpdate(update))
-            : new(FlyKind.Footer, "Mises à jour", Click: async () => await CheckUpdates(true)));
-        list.Add(new(FlyKind.Footer, "Actualiser", Click: () => { ready = false; applied = null; Tick(); }));
-        list.Add(new(FlyKind.Footer, "Quitter", Click: ExitThread));
+            ? new(FlyKind.Footer, string.Format(l.Install, update.Tag), Accent: true, Click: async () => await InstallUpdate(update))
+            : new(FlyKind.Footer, l.Updates, Click: async () => await CheckUpdates(true)));
+        list.Add(new(FlyKind.Footer, l.Refresh, Click: () => { ready = false; applied = null; Tick(); }));
+        list.Add(new(FlyKind.Footer, l.Quit, Click: ExitThread));
         flyout.SetItems(list);
     }
 
@@ -190,23 +192,23 @@ sealed class Tray : ApplicationContext
                 : config.Off;
             if (expanded == null) Refresh();
             nextRefresh = Environment.TickCount64 + 30000;
-            if (!config.Enabled) { ShowState("En pause", Flyout.Idle); return; }
+            if (!config.Enabled) { ShowState(L10n.Current.Paused, Flyout.Idle); return; }
             if (snapshot != config) return;
             string? target = connected ? headsetId : speakerId;
             var output = outputs.FirstOrDefault(d => d.Id == target);
-            if (output == null || target == null) throw new InvalidDataException("Sortie indisponible");
+            if (output == null || target == null) throw new InvalidDataException(L10n.Current.OutputUnavailable);
             var current = await api.Monitor();
             if (await api.Connected() != connected || snapshot != config) return;
             if (current != target) await api.Select(target);
             if (config != snapshot) return;
             applied = connected;
-            ShowState((connected ? "Connecté" : "Déconnecté") + " → " + output.Name, connected ? Flyout.Green : Flyout.Amber);
+            ShowState((connected ? L10n.Current.Connected : L10n.Current.Disconnected) + " → " + output.Name, connected ? Flyout.Green : Flyout.Amber);
         }
         catch (Exception e) {
             timer.Interval = 6000;
             ready = false;
             applied = null;
-            ShowState(e is InvalidDataException ? e.Message : "En attente de GG ou Sonar", Flyout.Red);
+            ShowState(e is InvalidDataException ? e.Message : L10n.Current.WaitingForGG, Flyout.Red);
         }
         finally { busy = false; }
     }
@@ -219,9 +221,9 @@ sealed class Tray : ApplicationContext
             availableUpdate = await online.Check();
             Refresh();
             if (manual && availableUpdate is null)
-                MessageBox.Show("Aucune mise à jour disponible.", "NovaSwitch");
+                MessageBox.Show(L10n.Current.NoUpdate, "NovaSwitch");
             if (availableUpdate is not null)
-                icon.ShowBalloonTip(5000, "NovaSwitch", $"Mise à jour {availableUpdate.Tag} disponible", ToolTipIcon.Info);
+                icon.ShowBalloonTip(5000, "NovaSwitch", string.Format(L10n.Current.UpdateAvailable, availableUpdate.Tag), ToolTipIcon.Info);
         }
         catch (Exception e) {
             if (manual) MessageBox.Show(e.Message, "NovaSwitch");

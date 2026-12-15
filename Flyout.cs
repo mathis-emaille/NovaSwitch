@@ -188,7 +188,7 @@ sealed class Flyout : Form
         foreach (var item in items.Where(i => i.Kind != FlyKind.Footer))
         {
             int h = item.Kind switch {
-                FlyKind.Section => S(30), FlyKind.Choice => S(40), FlyKind.Option => S(34), _ => S(40)
+                FlyKind.Section => S(30), FlyKind.Choice => S(50), FlyKind.Option => S(34), _ => S(40)
             };
             hits.Add((new Rectangle(pad, y, w - pad * 2, h), item));
             y += h;
@@ -273,10 +273,9 @@ sealed class Flyout : Form
                     Write(g, item.Text, small!, Faint, new Rectangle(x, r.Y + S(8), r.Width, r.Height - S(8)));
                     break;
                 case FlyKind.Choice:
-                    int half = (right - x) / 2;
-                    WriteOn(g, item.Text, regular!, Ink, bg, new Rectangle(x, r.Y, half, r.Height));
-                    WriteOn(g, item.Value ?? "—", regular!, Muted, bg,
-                        new Rectangle(x + half - S(14), r.Y, right - S(14) - (x + half - S(14)), r.Height), TextFormatFlags.Right);
+                    // Label on the first line, chosen output below: both stay readable in every language.
+                    WriteOn(g, item.Text, regular!, Ink, bg, new Rectangle(x, r.Y + S(5), right - x - S(20), S(22)));
+                    WriteOn(g, item.Value ?? "—", small!, Muted, bg, new Rectangle(x, r.Y + S(25), right - x - S(20), S(18)));
                     Chevron(g, right - S(4), r.Y + r.Height / 2f, item.On);
                     break;
                 case FlyKind.Option:
@@ -332,20 +331,21 @@ sealed class Flyout : Form
     {
         using var f = new Flyout(icon);
         f.CreateControl();
-        f.SetStatus("Connecté → Arctis Nova Pro Wireless", Green);
+        var l = L10n.Current;
+        f.SetStatus(l.Connected + " → Arctis Nova Pro Wireless", Green);
         f.items = new FlyItem[] {
-            new(FlyKind.Section, "Sortie audio"),
-            new(FlyKind.Choice, "Casque connecté", "Arctis Nova Pro Wireless", Click: () => { }),
-            new(FlyKind.Choice, "Casque déconnecté", "Speakers (Realtek Audio)", true, () => { }),
+            new(FlyKind.Section, l.AudioOutput),
+            new(FlyKind.Choice, l.WhenConnected, "Arctis Nova Pro Wireless", Click: () => { }),
+            new(FlyKind.Choice, l.WhenDisconnected, "Speakers (Realtek Audio)", true, () => { }),
             new(FlyKind.Option, "Speakers (Realtek Audio)", On: true, Click: () => { }),
             new(FlyKind.Option, "Arctis Nova Pro Wireless", Click: () => { }),
-            new(FlyKind.Section, "Options"),
-            new(FlyKind.Toggle, "Bascule automatique", On: true, Click: () => { }),
-            new(FlyKind.Toggle, "Démarrer avec Windows", On: true, Click: () => { }),
-            new(FlyKind.Toggle, "Statistiques d’utilisation", Click: () => { }),
-            new(FlyKind.Footer, "Installer v1.1.0", Accent: true, Click: () => { }),
-            new(FlyKind.Footer, "Actualiser", Click: () => { }),
-            new(FlyKind.Footer, "Quitter", Click: () => { }),
+            new(FlyKind.Section, l.Options),
+            new(FlyKind.Toggle, l.AutoSwitch, On: true, Click: () => { }),
+            new(FlyKind.Toggle, l.StartWithWindows, On: true, Click: () => { }),
+            new(FlyKind.Toggle, l.UsageStats, Click: () => { }),
+            new(FlyKind.Footer, string.Format(l.Install, "v1.1.0"), Accent: true, Click: () => { }),
+            new(FlyKind.Footer, l.Refresh, Click: () => { }),
+            new(FlyKind.Footer, l.Quit, Click: () => { }),
         };
         int height = f.Measure();
         f.ClientSize = new Size(f.S(PanelWidth), height);

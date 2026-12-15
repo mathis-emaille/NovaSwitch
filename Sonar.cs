@@ -18,7 +18,7 @@ sealed class Sonar
     {
         var uri = new Uri(url);
         if (uri.Host != "127.0.0.1" || uri.Scheme != scheme || uri.UserInfo.Length != 0)
-            throw new InvalidDataException("Adresse GG inattendue");
+            throw new InvalidDataException(L10n.Current.UnexpectedGGAddress);
         return uri.GetLeftPart(UriPartial.Authority);
     }
 
@@ -58,7 +58,7 @@ sealed class Sonar
     public async Task<string> Monitor()
     {
         if ((await Get(sonar + "/v1/status")).GetProperty("mode").GetString() != "stream")
-            throw new InvalidDataException("Mode Streamer requis");
+            throw new InvalidDataException(L10n.Current.StreamerRequired);
         return (await Get(sonar + "/streamRedirections")).EnumerateArray()
             .Single(d => d.GetProperty("streamRedirectionId").GetString() == "monitoring")
             .GetProperty("deviceId").GetString()!;
@@ -69,6 +69,6 @@ sealed class Sonar
         using var response = await http.PutAsync(sonar + "/streamRedirections/monitoring/deviceId/" +
             Uri.EscapeDataString(id), null);
         response.EnsureSuccessStatusCode();
-        if (await Monitor() != id) throw new InvalidDataException("Sortie non confirmée");
+        if (await Monitor() != id) throw new InvalidDataException(L10n.Current.SwitchNotConfirmed);
     }
 }
