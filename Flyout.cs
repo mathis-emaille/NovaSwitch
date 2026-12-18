@@ -1,5 +1,6 @@
 using System.Drawing.Drawing2D;
 using System.Runtime.InteropServices;
+using static Ui;
 
 enum FlyKind { Section, Choice, Option, Toggle, Footer }
 
@@ -12,18 +13,6 @@ sealed record FlyItem(FlyKind Kind, string Text, string? Value = null, bool On =
 /// </summary>
 sealed class Flyout : Form
 {
-    public static readonly Color Back = Color.FromArgb(28, 28, 32);
-    static readonly Color Hover = Color.FromArgb(40, 40, 46);
-    static readonly Color Line = Color.FromArgb(48, 48, 56);
-    static readonly Color Ink = Color.FromArgb(240, 240, 244);
-    static readonly Color Muted = Color.FromArgb(150, 150, 162);
-    static readonly Color Faint = Color.FromArgb(104, 104, 116);
-    public static readonly Color Accent = Color.FromArgb(118, 124, 250);   // between the logo's blue and violet
-    public static readonly Color Green = Color.FromArgb(74, 222, 128);
-    public static readonly Color Amber = Color.FromArgb(245, 158, 11);
-    public static readonly Color Red = Color.FromArgb(248, 113, 113);
-    public static readonly Color Idle = Faint;
-
     const int PanelWidth = 320;
     const double OpenMs = 140, ResizeMs = 160;
     readonly Bitmap logo;
@@ -34,7 +23,7 @@ sealed class Flyout : Form
     Color dot = Idle;
     int hover = -1;
     long hiddenAt;
-    Font? regular, semibold, small;
+    Ui.Fonts? fonts;
 
     // Placement, fixed while the panel is open.
     int anchorX, anchorEdge;
@@ -69,29 +58,15 @@ sealed class Flyout : Form
 
     void Fonts()
     {
-        regular?.Dispose(); semibold?.Dispose(); small?.Dispose();
-        string family;
-        using (var probe = new Font("Segoe UI Variable Text", 10))
-            family = probe.Name == "Segoe UI Variable Text" ? probe.Name : "Segoe UI";
-        string strong = family == "Segoe UI" ? "Segoe UI Semibold" : "Segoe UI Variable Text Semibold";
-        // Pixel sizes scaled by hand, so the panel and its --preview render follow the same scale.
-        float body = 13f * Factor, note = 11.3f * Factor;
-        regular = new Font(family, body, FontStyle.Regular, GraphicsUnit.Pixel);
-        semibold = new Font(strong, body, FontStyle.Regular, GraphicsUnit.Pixel);
-        if (semibold.Name != strong) { semibold.Dispose(); semibold = new Font(family, body, FontStyle.Bold, GraphicsUnit.Pixel); }
-        small = new Font(family, note, FontStyle.Regular, GraphicsUnit.Pixel);
+        fonts?.Dispose();
+        fonts = new Ui.Fonts(Factor);
     }
 
     protected override void OnHandleCreated(EventArgs e)
     {
         base.OnHandleCreated(e);
         Fonts();
-        try {
-            int dark = 1, round = 2, border = Line.R | Line.G << 8 | Line.B << 16;
-            DwmSetWindowAttribute(Handle, 20, ref dark, sizeof(int));
-            DwmSetWindowAttribute(Handle, 33, ref round, sizeof(int));
-            DwmSetWindowAttribute(Handle, 34, ref border, sizeof(int));
-        } catch (DllNotFoundException) { } catch (EntryPointNotFoundException) { }
+        DarkFrame(Handle);
     }
 
     protected override void OnDpiChanged(DpiChangedEventArgs e) { base.OnDpiChanged(e); Fonts(); ResizeTo(Measure(), false); }
@@ -219,36 +194,12 @@ sealed class Flyout : Form
         hit.Item?.Click?.Invoke();
     }
 
-    static GraphicsPath Round(RectangleF r, float radius)
-    {
-        var p = new GraphicsPath();
-        float d = Math.Max(1, radius * 2);
-        p.AddArc(r.X, r.Y, d, d, 180, 90);
-        p.AddArc(r.Right - d, r.Y, d, d, 270, 90);
-        p.AddArc(r.Right - d, r.Bottom - d, d, d, 0, 90);
-        p.AddArc(r.X, r.Bottom - d, d, d, 90, 90);
-        p.CloseFigure();
-        return p;
-    }
-
-    static void Fill(Graphics g, RectangleF r, float radius, Color c)
-    {
-        using var b = new SolidBrush(c);
-        using var p = Round(r, radius);
-        g.FillPath(b, p);
-    }
-
     static void Write(Graphics g, string s, Font f, Color c, Rectangle r, TextFormatFlags extra = 0) =>
-        TextRenderer.DrawText(g, s, f, r, c, Back, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis |
-            TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine | extra);
-
-    static void WriteOn(Graphics g, string s, Font f, Color c, Color bg, Rectangle r, TextFormatFlags extra = 0) =>
-        TextRenderer.DrawText(g, s, f, r, c, bg, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis |
-            TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine | extra);
+        WriteOn(g, s, f, c, Back, r, extra);
 
     protected override void OnPaint(PaintEventArgs e)
     {
-        if (regular == null) Fonts();
+        if (fonts == null) Fonts();
         var g = e.Graphics;
         g.SmoothingMode = SmoothingMode.AntiAlias;
         g.InterpolationMode = InterpolationMode.HighQualityBicubic;
@@ -258,9 +209,9 @@ sealed class Flyout : Form
         int ls = S(28);
         g.DrawImage(logo, new Rectangle(side, (HeaderHeight - ls) / 2, ls, ls));
         int tx = side + ls + S(12);
-        Write(g, "NovaSwitch", semibold!, Ink, new Rectangle(tx, S(13), w - tx - side, S(20)));
+        Write(g, "NovaSwitch", fonts!.Semibold, Ink, new Rectangle(tx, S(13), w - tx - side, S(20)));
         Fill(g, new RectangleF(tx + S(1), S(39), S(6), S(6)), S(3), dot);
-        Write(g, status, small!, Muted, new Rectangle(tx + S(12), S(32), w - tx - S(12) - side, S(20)));
+        Write(g, status, fonts!.Small, Muted, new Rectangle(tx + S(12), S(32), w - tx - S(12) - side, S(20)));
         using (var pen = new Pen(Line)) g.DrawLine(pen, 0, HeaderHeight, w, HeaderHeight);
 
         int footerTop = int.MaxValue;
@@ -274,25 +225,25 @@ sealed class Flyout : Form
             switch (item.Kind)
             {
                 case FlyKind.Section:
-                    Write(g, item.Text, small!, Faint, new Rectangle(x, r.Y + S(8), r.Width, r.Height - S(8)));
+                    Write(g, item.Text, fonts!.Small, Faint, new Rectangle(x, r.Y + S(8), r.Width, r.Height - S(8)));
                     break;
                 case FlyKind.Choice:
                     // Label on the first line, chosen output below: both stay readable in every language.
-                    WriteOn(g, item.Text, regular!, Ink, bg, new Rectangle(x, r.Y + S(5), right - x - S(20), S(22)));
-                    WriteOn(g, item.Value ?? "—", small!, Muted, bg, new Rectangle(x, r.Y + S(25), right - x - S(20), S(18)));
-                    Chevron(g, right - S(4), r.Y + r.Height / 2f, item.On);
+                    WriteOn(g, item.Text, fonts!.Regular, Ink, bg, new Rectangle(x, r.Y + S(5), right - x - S(20), S(22)));
+                    WriteOn(g, item.Value ?? "—", fonts!.Small, Muted, bg, new Rectangle(x, r.Y + S(25), right - x - S(20), S(18)));
+                    Chevron(g, right - S(4), r.Y + r.Height / 2f, item.On, Factor);
                     break;
                 case FlyKind.Option:
-                    WriteOn(g, item.Text, regular!, item.On ? Ink : Muted, bg, new Rectangle(x + S(14), r.Y, right - x - S(40), r.Height));
-                    if (item.On) Check(g, right - S(6), r.Y + r.Height / 2f);
+                    WriteOn(g, item.Text, fonts!.Regular, item.On ? Ink : Muted, bg, new Rectangle(x + S(14), r.Y, right - x - S(40), r.Height));
+                    if (item.On) Check(g, right - S(6), r.Y + r.Height / 2f, Factor);
                     break;
                 case FlyKind.Toggle:
-                    WriteOn(g, item.Text, regular!, Ink, bg, new Rectangle(x, r.Y, right - x - S(50), r.Height));
-                    Switch(g, new RectangleF(right - S(40), r.Y + r.Height / 2f - S(10), S(40), S(20)), item.On, bg);
+                    WriteOn(g, item.Text, fonts!.Regular, Ink, bg, new Rectangle(x, r.Y, right - x - S(50), r.Height));
+                    Switch(g, new RectangleF(right - S(40), r.Y + r.Height / 2f - S(10), S(40), S(20)), item.On, Factor);
                     break;
                 case FlyKind.Footer:
                     footerTop = Math.Min(footerTop, r.Y);
-                    WriteOn(g, item.Text, small!, item.Accent ? Accent : hot ? Ink : Muted, bg, r, TextFormatFlags.HorizontalCenter);
+                    WriteOn(g, item.Text, fonts!.Small, item.Accent ? Accent : hot ? Ink : Muted, bg, r, TextFormatFlags.HorizontalCenter);
                     break;
             }
         }
@@ -300,57 +251,23 @@ sealed class Flyout : Form
             using (var pen = new Pen(Line)) g.DrawLine(pen, 0, footerTop - S(6), w, footerTop - S(6));
     }
 
-    void Chevron(Graphics g, float x, float y, bool open)
-    {
-        float s = S(3.5f);
-        using var pen = new Pen(Faint, S(1.4f)) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round };
-        float d = open ? -1 : 1;
-        g.DrawLines(pen, new[] { new PointF(x - s, y - d * s / 2), new PointF(x, y + d * s / 2), new PointF(x + s, y - d * s / 2) });
-    }
-
-    void Check(Graphics g, float x, float y)
-    {
-        float s = S(5);
-        using var pen = new Pen(Accent, S(1.6f)) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round };
-        g.DrawLines(pen, new[] { new PointF(x - s, y), new PointF(x - s * .35f, y + s * .65f), new PointF(x + s * .9f, y - s * .7f) });
-    }
-
-    void Switch(Graphics g, RectangleF r, bool on, Color bg)
-    {
-        using var path = Round(r, r.Height / 2);
-        if (on) {
-            using var b = new SolidBrush(Accent);
-            g.FillPath(b, path);
-        } else {
-            using var pen = new Pen(Muted, S(1.2f));
-            g.DrawPath(pen, path);
-        }
-        float k = on ? S(12) : S(10);
-        float kx = on ? r.Right - S(4) - k : r.X + S(5);
-        Fill(g, new RectangleF(kx, r.Y + (r.Height - k) / 2, k, k), k / 2, on ? Color.White : Muted);
-    }
-
-    /// <summary>Renders the panel with sample content, for docs and visual checks (--preview).</summary>
+    /// <summary>The panel with sample content and no personal data, for the README (--preview).</summary>
     public static Bitmap Preview(Icon icon)
     {
         using var f = new Flyout(icon) { scale = 2 };
         f.CreateControl();
         f.Fonts();
         var l = L10n.Current;
-        f.SetStatus(l.Connected + " → Arctis Nova Pro Wireless", Green);
+        f.SetStatus(l.ProfileA + " → Headphones (Arctis Nova Pro Wireless)", Green);
         f.items = new FlyItem[] {
-            new(FlyKind.Section, l.AudioOutput),
-            new(FlyKind.Choice, l.WhenConnected, "Arctis Nova Pro Wireless", Click: () => { }),
-            new(FlyKind.Choice, l.WhenDisconnected, "Speakers (Realtek Audio)", true, () => { }),
-            new(FlyKind.Option, "Speakers (Realtek Audio)", On: true, Click: () => { }),
-            new(FlyKind.Option, "Arctis Nova Pro Wireless", Click: () => { }),
-            new(FlyKind.Section, l.Options),
-            new(FlyKind.Choice, l.Language, l.Automatic, Click: () => { }),
-            new(FlyKind.Toggle, l.AutoSwitch, On: true, Click: () => { }),
+            new(FlyKind.Choice, l.Mode, l.Auto, true, () => { }),
+            new(FlyKind.Option, l.Auto, On: true, Click: () => { }),
+            new(FlyKind.Option, l.ProfileA, Click: () => { }),
+            new(FlyKind.Option, l.ProfileB, Click: () => { }),
+            new(FlyKind.Option, l.Pause, Click: () => { }),
             new(FlyKind.Toggle, l.StartWithWindows, On: true, Click: () => { }),
-            new(FlyKind.Toggle, l.UsageStats, Click: () => { }),
-            new(FlyKind.Footer, string.Format(l.Install, "v1.1.0"), Accent: true, Click: () => { }),
-            new(FlyKind.Footer, l.Refresh, Click: () => { }),
+            new(FlyKind.Footer, l.Open, Accent: true, Click: () => { }),
+            new(FlyKind.Footer, l.Updates, Click: () => { }),
             new(FlyKind.Footer, l.Quit, Click: () => { }),
         };
         int height = f.Measure();
@@ -361,36 +278,14 @@ sealed class Flyout : Form
             pg.Clear(Back);
             f.OnPaint(new PaintEventArgs(pg, new Rectangle(0, 0, w, height)));
         }
-        // Frame it like the real window: transparent margin, soft shadow, rounded corners, border.
-        int m = f.S(24), radius = f.S(8);
-        var bmp = new Bitmap(w + m * 2, height + m * 2);
-        using var g = Graphics.FromImage(bmp);
-        g.SmoothingMode = SmoothingMode.AntiAlias;
-        g.Clear(Color.Transparent);
-        for (int i = 12; i >= 1; i--) {
-            float spread = f.S(i * 1.5f);
-            var r = new RectangleF(m - spread, m - spread + f.S(6), w + spread * 2, height + spread * 2);
-            Fill(g, r, radius + spread, Color.FromArgb(4, 0, 0, 0));
-        }
-        var box = new RectangleF(m, m, w, height);
-        using (var clip = Round(box, radius)) {
-            g.SetClip(clip);
-            g.DrawImage(panel, m, m);
-            g.ResetClip();
-            using var pen = new Pen(Line, f.S(1));
-            g.DrawPath(pen, clip);
-        }
-        return bmp;
+        return Framed(panel, f.Factor);
     }
 
     protected override void Dispose(bool disposing)
     {
-        if (disposing) { anim.Dispose(); logo.Dispose(); regular?.Dispose(); semibold?.Dispose(); small?.Dispose(); }
+        if (disposing) { anim.Dispose(); logo.Dispose(); fonts?.Dispose(); }
         base.Dispose(disposing);
     }
-
-    [DllImport("dwmapi.dll")]
-    static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int value, int size);
 
     [DllImport("user32.dll")]
     static extern bool SetForegroundWindow(IntPtr hwnd);
