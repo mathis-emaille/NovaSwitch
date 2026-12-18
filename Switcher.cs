@@ -65,7 +65,9 @@ sealed class Switcher : IDisposable
                 State.Connecting => l.Connecting,
                 State.Paused => l.Paused,
                 State.Error => detail ?? l.WaitingForGG,
-                _ => l.Name(Applied!.Value) + (string.IsNullOrEmpty(detail) ? "" : " → " + detail)
+                // Named from the state, not from Applied: Applied is cleared on every edit (to apply
+                // again) while the state still shows the last profile until the next pass.
+                _ => l.Name(State == State.ProfileA ? Slot.A : Slot.B) + (string.IsNullOrEmpty(detail) ? "" : " → " + detail)
             };
         }
     }
@@ -126,7 +128,7 @@ sealed class Switcher : IDisposable
             // Remember the detected headset, so the choice stays stable; follow a new one if it is gone.
             if (Sonar.Active != Config.Device && !Sonar.Found.Contains(Config.Device)) {
                 Config = Config with { Device = Sonar.Active };
-                Config.Save();
+                if (!readOnly) try { Config.Save(); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Failed?.Invoke(e); }
                 snapshot = Config;
             }
             if (Connected != connected) { Connected = connected; Changed?.Invoke(); }
@@ -241,7 +243,7 @@ sealed class Switcher : IDisposable
         Outputs = await Sonar.Outputs();
         Mics = await Sonar.Mics();
         if (capture) Config = Config with { A = await Capture() };
-        Applied = Target(Connected.Value);
+        Applied = Target(Connected == true);
         var current = await Sonar.Current();
         Show(Applied == Slot.A ? State.ProfileA : State.ProfileB, Outputs.FirstOrDefault(o => o.Id == current)?.Name);
     }

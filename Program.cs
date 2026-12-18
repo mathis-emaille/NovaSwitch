@@ -20,8 +20,23 @@ static class Program
         using var mutex = new Mutex(true, @"Local\NovaSwitch", out bool first);
         if (!first) return;
         ApplicationConfiguration.Initialize();
+        // A bug in an event handler or a paint must not show the "Unhandled exception" dialog nor
+        // stop the switcher: it is logged, and the app goes on.
+        Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+        Application.ThreadException += (_, e) => Log(e.Exception);
         try { using var tray = new Tray(); Application.Run(tray); }
         catch (Exception e) { MessageBox.Show(e.Message, "NovaSwitch"); }
+    }
+
+    /// <summary>Appends an unexpected error to %LOCALAPPDATA%\NovaSwitch\errors.log, for issues.</summary>
+    public static void Log(Exception e)
+    {
+        try {
+            var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "NovaSwitch");
+            Directory.CreateDirectory(dir);
+            File.AppendAllText(Path.Combine(dir, "errors.log"), $"{DateTime.Now:u} {e}\n\n");
+        }
+        catch { } // logging must never fail the app
     }
 
     public static Icon AppIcon()
