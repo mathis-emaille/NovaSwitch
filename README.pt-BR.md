@@ -15,13 +15,12 @@
 
 <p align="center">
   <b>Seu som segue o seu headset.</b><br>
-  Um pequeno app da bandeja do Windows para o SteelSeries Arctis Nova Pro Wireless. Quando o
-  headset desliga ou sai do alcance do rádio, ele muda a saída monitoring do Sonar para as suas
-  caixas de som. Quando o headset volta, ele devolve o som ao headset.
+  Um pequeno app da bandeja do Windows para headsets sem fio SteelSeries. Desligue o headset ou saia do alcance, e o NovaSwitch passa o Sonar para os alto-falantes. Ligue de novo, e tudo volta: saída, microfone, equalizador e volumes.
 </p>
 
 <p align="center">
   <a href="https://github.com/mathis-emaille/NovaSwitch/releases/latest">Baixar</a> ·
+  <a href="#recursos">Recursos</a> ·
   <a href="#uso">Uso</a> ·
   <a href="#compatibilidade">Compatibilidade</a> ·
   <a href="#compilar">Compilar</a>
@@ -37,6 +36,15 @@
 
 ---
 
+## Recursos
+
+- **Dois perfis.** O perfil A é aplicado com o headset conectado, e o perfil B quando ele não está.
+- **Controle total do Sonar.** Saída de escuta, microfone, o perfil de equalizador de cada canal, e o volume e o mudo de cada canal, no mix de escuta e no mix da transmissão.
+- **Só o que você escolher.** Cada ajuste é opcional: deixado em *Não alterar*, o NovaSwitch nunca mexe nele.
+- **Copiar do Sonar.** Ajuste o Sonar do seu jeito e salve em um perfil com um clique.
+- **Quatro modos.** **Auto** segue o headset; **Perfil A** ou **Perfil B** mantém um; **Pausa** não muda nada.
+- **Leve.** Quase nada de CPU em repouso. A janela só usa memória enquanto está aberta.
+
 ## Requisitos
 
 - Windows 10 ou 11
@@ -45,36 +53,57 @@
 
 ## Instalação
 
-Baixe o `NovaSwitch-Setup.exe` na [versão mais recente](https://github.com/mathis-emaille/NovaSwitch/releases/latest) e execute. O NovaSwitch fica na área de notificação e inicia com o Windows.
+Baixe o `NovaSwitch-Setup.exe` da [versão mais recente](https://github.com/mathis-emaille/NovaSwitch/releases/latest) e execute. O NovaSwitch fica na área de notificação e inicia com o Windows. Seus ajustes de uma versão anterior são mantidos.
 
 ## Uso
 
-Clique no ícone para abrir o painel. Escolha a saída para quando o headset está ligado e a para quando está desligado; o NovaSwitch cuida do resto.
+### A janela
 
-<p align="center"><img src="docs/assets/menu.pt-BR.png" alt="O painel do NovaSwitch" width="368"></p>
+<img src="docs/assets/window.pt-BR.png" alt="A janela do NovaSwitch" width="400" align="right">
 
-O painel segue o idioma do Windows, ou o escolhido em **Idioma**.
+Clique duas vezes no ícone, ou escolha **Abrir o NovaSwitch** no painel.
+
+- **No topo**: o estado do headset e o modo.
+- **Perfil A · Headset conectado** e **Perfil B · Headset desconectado**: o que o NovaSwitch aplica em cada caso.
+- **Roteamento**: saída de escuta e microfone. *Detectado* segue o seu headset.
+- **Equalizador**: um perfil do Sonar por canal. Seus perfis e favoritos aparecem primeiro, com busca.
+- **Mix de escuta** e **Mix da transmissão**: ative uma linha para guardar o volume e o mudo dela no perfil.
+- **Copiar do Sonar** preenche o perfil com o estado atual do Sonar.
+
+Editar o perfil ativo aplica na hora. O equalizador e os volumes são aplicados na troca de perfil, então você ainda pode ajustá-los à mão no Sonar.
+
+<br clear="right">
+
+### O painel
+
+<img src="docs/assets/menu.pt-BR.png" alt="O painel do NovaSwitch" width="300" align="right">
+
+Clique no ícone para o essencial: o estado atual, o modo, o headset se você tiver vários, e **Iniciar com o Windows**.
+
+O NovaSwitch segue o idioma do Windows, ou o escolhido em **Idioma** na janela.
+
+<br clear="right">
 
 ## Como funciona
 
 ![Como o NovaSwitch funciona, em quatro passos](docs/assets/how-it-works.pt-BR.svg)
 
-O NovaSwitch lê o link sem fio do headset no SteelSeries GG e só muda a saída monitoring do Sonar. Detalhes (em inglês) em [docs/how-it-works.md](docs/how-it-works.md).
+O NovaSwitch lê a conexão sem fio do headset no SteelSeries GG e aplica o perfil correspondente pela API local do Sonar, enviando só o que muda. Detalhes (em inglês) em [docs/how-it-works.md](docs/how-it-works.md).
 
 ## Compatibilidade
 
-| Headset | Situação |
+| Headset | Status |
 | --- | --- |
 | Arctis Nova Pro Wireless | Testado |
 | Arctis Nova Pro Wireless para Xbox, Nova Pro Omni, Nova Elite | Experimental |
 | Headsets com dongle USB (Nova 7, 5, 4, 3 Wireless, Arctis 7+, 9) | Experimental |
 | Arctis Pro Wireless (2017) | Improvável |
 
-Testou outro headset? Abra uma issue com o resultado de `NovaSwitch.exe --check check.txt`.
+Testou outro headset? Abra uma issue com a saída de `NovaSwitch.exe --check check.txt`.
 
 ## Privacidade
 
-O NovaSwitch envia estatísticas de uso anônimas (ID aleatório, versão, idioma). Desative **Estatísticas de uso** no painel para parar de enviá-las. [O que é enviado](docs/how-it-works.md#usage-statistics).
+O NovaSwitch envia estatísticas de uso anônimas (ID aleatório, versão, idioma). Desative **Estatísticas de uso** na janela para não enviar. [O que é enviado](docs/how-it-works.md#usage-statistics).
 
 ## Compilar
 

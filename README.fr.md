@@ -15,13 +15,12 @@
 
 <p align="center">
   <b>Ton son suit ton casque.</b><br>
-  Une petite application de la zone de notification Windows pour le SteelSeries Arctis Nova Pro
-  Wireless. Quand le casque s'éteint ou sort de la portée radio, elle bascule la sortie monitoring de
-  Sonar sur tes enceintes. Quand le casque revient, elle remet le son dans le casque.
+  Une petite application de la zone de notification Windows pour les casques sans fil SteelSeries. Éteins le casque ou sors de sa portée, et NovaSwitch passe Sonar sur tes enceintes. Rallume-le, et tout revient : sortie, micro, égaliseur et volumes.
 </p>
 
 <p align="center">
   <a href="https://github.com/mathis-emaille/NovaSwitch/releases/latest">Télécharger</a> ·
+  <a href="#fonctionnalités">Fonctionnalités</a> ·
   <a href="#utilisation">Utilisation</a> ·
   <a href="#compatibilité">Compatibilité</a> ·
   <a href="#compiler">Compiler</a>
@@ -37,6 +36,15 @@
 
 ---
 
+## Fonctionnalités
+
+- **Deux profils.** Le profil A s'applique quand le casque est connecté, le profil B quand il ne l'est pas.
+- **Contrôle complet de Sonar.** Sortie d'écoute, micro, profil d'égaliseur de chaque canal, et volume et sourdine de chaque canal, dans le mix d'écoute et le mix du stream.
+- **Seulement ce que tu choisis.** Chaque réglage est facultatif : laissé sur *Ne pas modifier*, NovaSwitch n'y touche jamais.
+- **Copier depuis Sonar.** Règle Sonar comme tu l'aimes, puis enregistre-le dans un profil en un clic.
+- **Quatre modes.** **Auto** suit le casque ; **Profil A** ou **Profil B** en garde un ; **Pause** ne change rien.
+- **Léger.** Presque aucun CPU au repos. La fenêtre n'utilise de la mémoire que quand elle est ouverte.
+
 ## Prérequis
 
 - Windows 10 ou 11
@@ -45,21 +53,42 @@
 
 ## Installation
 
-Télécharge `NovaSwitch-Setup.exe` depuis la [dernière version](https://github.com/mathis-emaille/NovaSwitch/releases/latest) et lance-le. NovaSwitch se place dans la zone de notification et démarre avec Windows.
+Télécharge `NovaSwitch-Setup.exe` depuis la [dernière version](https://github.com/mathis-emaille/NovaSwitch/releases/latest) et lance-le. NovaSwitch se place dans la zone de notification et démarre avec Windows. Tes réglages d'une version précédente sont conservés.
 
 ## Utilisation
 
-Clique sur l'icône pour ouvrir le panneau. Choisis la sortie quand le casque est allumé et celle quand il est éteint : NovaSwitch s'occupe du reste.
+### La fenêtre
 
-<p align="center"><img src="docs/assets/menu.fr.png" alt="Le panneau NovaSwitch" width="368"></p>
+<img src="docs/assets/window.fr.png" alt="La fenêtre NovaSwitch" width="400" align="right">
 
-Le panneau suit la langue de Windows, ou celle choisie dans **Langue**.
+Double-clique sur l'icône, ou choisis **Ouvrir NovaSwitch** dans le panneau.
+
+- **En haut** : l'état du casque, et le mode.
+- **Profil A · Casque connecté** et **Profil B · Casque déconnecté** : ce que NovaSwitch applique dans chaque cas.
+- **Routage** : sortie d'écoute et micro. *Détecté* suit ton casque.
+- **Égaliseur** : un profil Sonar par canal. Tes profils et tes favoris passent en premier, avec une recherche.
+- **Mix d'écoute** et **Mix du stream** : active une ligne pour garder son volume et sa sourdine dans le profil.
+- **Copier depuis Sonar** remplit le profil avec l'état actuel de Sonar.
+
+Modifier le profil actif l'applique tout de suite. L'égaliseur et les volumes sont appliqués au changement de profil : tu peux toujours les ajuster à la main dans Sonar.
+
+<br clear="right">
+
+### Le panneau
+
+<img src="docs/assets/menu.fr.png" alt="Le panneau NovaSwitch" width="300" align="right">
+
+Clique sur l'icône pour l'essentiel : l'état actuel, le mode, le casque si tu en as plusieurs, et **Démarrer avec Windows**.
+
+NovaSwitch suit la langue de Windows, ou celle choisie dans **Langue** dans la fenêtre.
+
+<br clear="right">
 
 ## Fonctionnement
 
 ![Fonctionnement de NovaSwitch, en quatre étapes](docs/assets/how-it-works.fr.svg)
 
-NovaSwitch lit la liaison sans fil du casque dans SteelSeries GG et ne change que la sortie monitoring de Sonar. Détails (en anglais) dans [docs/how-it-works.md](docs/how-it-works.md).
+NovaSwitch lit la liaison sans fil du casque dans SteelSeries GG et applique le profil correspondant via l'API locale de Sonar, en n'envoyant que ce qui diffère. Détails (en anglais) dans [docs/how-it-works.md](docs/how-it-works.md).
 
 ## Compatibilité
 
@@ -74,7 +103,7 @@ Tu as essayé un autre casque ? Ouvre une issue avec le résultat de `NovaSwitch
 
 ## Confidentialité
 
-NovaSwitch envoie des statistiques d'utilisation anonymes (identifiant aléatoire, version, langue). Désactive **Statistiques d'utilisation** dans le panneau pour les couper. [Ce qui est envoyé](docs/how-it-works.md#usage-statistics).
+NovaSwitch envoie des statistiques d'utilisation anonymes (identifiant aléatoire, version, langue). Désactive **Statistiques d'utilisation** dans la fenêtre pour les couper. [Ce qui est envoyé](docs/how-it-works.md#usage-statistics).
 
 ## Compiler
 

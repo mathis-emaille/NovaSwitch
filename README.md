@@ -15,13 +15,12 @@
 
 <p align="center">
   <b>Your sound follows your headset.</b><br>
-  A small Windows tray app for the SteelSeries Arctis Nova Pro Wireless. When the headset turns off
-  or leaves radio range, it moves the Sonar monitoring output to your speakers. When the headset
-  comes back, it moves the sound back to the headset.
+  A small Windows tray app for SteelSeries wireless headsets. Turn the headset off or walk out of range, and NovaSwitch moves Sonar to your speakers. Turn it back on, and everything comes back: output, microphone, equalizer and volumes.
 </p>
 
 <p align="center">
   <a href="https://github.com/mathis-emaille/NovaSwitch/releases/latest">Download</a> ·
+  <a href="#features">Features</a> ·
   <a href="#use">Use</a> ·
   <a href="#compatibility">Compatibility</a> ·
   <a href="#build">Build</a>
@@ -37,6 +36,15 @@
 
 ---
 
+## Features
+
+- **Two profiles.** Profile A is applied when the headset is connected, profile B when it is not.
+- **Full Sonar control.** Listening output, microphone, the equalizer preset of each channel, and the volume and mute of each channel, in the listening mix and the stream mix.
+- **Only what you choose.** Every setting is optional: left on *Leave unchanged*, NovaSwitch never touches it.
+- **Copy from Sonar.** Set Sonar the way you like, then save it into a profile in one click.
+- **Four modes.** **Auto** follows the headset; **Profile A** or **Profile B** holds one; **Pause** changes nothing.
+- **Light.** Almost no CPU at rest. The window only takes memory while it is open.
+
 ## Requirements
 
 - Windows 10 or 11
@@ -45,21 +53,42 @@
 
 ## Install
 
-Download `NovaSwitch-Setup.exe` from the [latest release](https://github.com/mathis-emaille/NovaSwitch/releases/latest) and run it. NovaSwitch lives in the notification area and starts with Windows.
+Download `NovaSwitch-Setup.exe` from the [latest release](https://github.com/mathis-emaille/NovaSwitch/releases/latest) and run it. NovaSwitch lives in the notification area and starts with Windows. Your settings from an earlier version are kept.
 
 ## Use
 
-Click the tray icon to open the panel. Pick the output for when the headset is on and the one for when it is off; NovaSwitch does the rest.
+### The window
 
-<p align="center"><img src="docs/assets/menu.png" alt="The NovaSwitch panel" width="368"></p>
+<img src="docs/assets/window.png" alt="The NovaSwitch window" width="400" align="right">
 
-The panel follows the Windows language, or the one you pick under **Language**.
+Double-click the tray icon, or pick **Open NovaSwitch** in the panel.
+
+- **At the top**: the headset state, and the mode.
+- **Profile A · Headset connected** and **Profile B · Headset disconnected**: what NovaSwitch applies in each case.
+- **Routing**: listening output and microphone. *Detected* follows your headset.
+- **Equalizer**: a Sonar preset per channel. Your own and favorite presets come first, with a search box.
+- **Listening mix** and **Stream mix**: turn a row on to keep its volume and mute in the profile.
+- **Copy from Sonar** fills the profile with the current Sonar state.
+
+Editing the active profile applies it at once. The equalizer and volumes are applied when the profile changes, so you can still adjust them by hand in Sonar.
+
+<br clear="right">
+
+### The tray panel
+
+<img src="docs/assets/menu.png" alt="The NovaSwitch tray panel" width="300" align="right">
+
+Click the tray icon for the essentials: the current state, the mode, the headset if you have several, and **Start with Windows**.
+
+NovaSwitch follows the Windows language, or the one you pick under **Language** in the window.
+
+<br clear="right">
 
 ## How it works
 
 ![How NovaSwitch works, in four steps](docs/assets/how-it-works.svg)
 
-NovaSwitch reads the headset's wireless link from SteelSeries GG and only moves the Sonar monitoring output. Details in [docs/how-it-works.md](docs/how-it-works.md).
+NovaSwitch reads the headset's wireless link from SteelSeries GG and applies the matching profile through Sonar's local API, sending only what differs. Details in [docs/how-it-works.md](docs/how-it-works.md).
 
 ## Compatibility
 
@@ -74,7 +103,7 @@ Tried another headset? Open an issue with the output of `NovaSwitch.exe --check 
 
 ## Privacy
 
-NovaSwitch sends anonymous usage statistics (random ID, version, language). Turn off **Usage statistics** in the panel to opt out. [What is sent](docs/how-it-works.md#usage-statistics).
+NovaSwitch sends anonymous usage statistics (random ID, version, language). Turn off **Usage statistics** in the window to opt out. [What is sent](docs/how-it-works.md#usage-statistics).
 
 ## Build
 
